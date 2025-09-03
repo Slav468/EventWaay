@@ -1,0 +1,42 @@
+<div class="header__menu menu">
+	<button type="button" data-fls-menu class="menu__icon icon-menu"><span></span></button>
+	<nav class="menu__body">
+		<include src="@components/custom/logo/logo.html" locals='{}'></include>
+		<ul class="menu__list">
+			<each loop='item in [
+					{"href": "#","ancor": "Праздники для детей"},
+					{"href": "#","ancor": "Праздники для взрослых"},
+					{"href": "#","ancor": "Сценарии и шоу"},
+					{"href": "#","ancor": "Где можно провести праздник"},
+					{"href": "#","ancor": "Цены"},
+					{"href": "#","ancor": "О нас"}
+				]'>
+				<if condition="'[[active]]' === '[[item.ancor]]'">
+					<li class="menu__item">
+						<a href="[[item.href]]" class="menu__link menu__link--active">[[item.ancor]]</a>
+						<if condition="'[[item.ancor]]' !== 'Где можно провести праздник' && '[[item.ancor]]' !== 'Цены'">
+							<div class="menu__arroy">
+								<img src="@img/arroy.svg" alt="arroy">
+							</div>
+						</if>
+					</li>
+				</if>
+				<else>
+					<li class="menu__item">
+						<a href="[[item.href]]" class="menu__link">[[item.ancor]]</a>
+						<if condition="'[[item.ancor]]' !== 'Где можно провести праздник' && '[[item.ancor]]' !== 'Цены'">
+							<div class="menu__arroy">
+								<img src="@img/arroy.svg" alt="arroy">
+							</div>
+						</if>
+					</li>
+				</else>
+			</each>
+		</ul>
+		<include src="@components/custom/customButton/custombutton.html" locals='{
+			"text": "Узнать стоимость",
+			"icon": "custombutton"
+		}'></include>
+	</nav>
+
+</div>

@@ -1,0 +1,165 @@
+<link rel="stylesheet" href="@components/custom/locationChoice/locationchoice.scss">
+
+<section class="location-choice">
+    <div class="location-choice__container">
+        <div class="location-choice__content--title">
+            <div class="location-choice__block">
+                <h2 class="location-choice__main--text">Какое место станет</h2>
+                <h2 class="location-choice__second--text subheading">декорацией вашей истории?</h2>
+            </div>
+            <div class="location-choice__second--block">
+                <p class="location-choice__second--block-text text-p1-24">Подберём локацию под ваш стиль: лофт для уюта,
+                    open air для веселья, зал для сказки</p>
+            </div>
+        </div>
+
+        <!-- Первый слайд (первичный) -->
+        <div class="location-choice__slide location-choice__slide--primary" data-fls-locationchoice>
+            <div class="location-choice__grid">
+                <div class="location-choice__panel">
+                    <div class="location-choice__panel-header">
+                        <div class="location-choice__number">1</div>
+                        <h3 class="location-choice__slide-title">Наша тематическая площадка</h3>
+                    </div>
+                    <ul class="location-choice__features">
+                        <li class="location-choice__feature">
+                            <div class="location-choice__feature-img">
+                                <img src="@img/icons-mini/Illustration1.svg" alt="Image">
+                            </div>
+                            <p class="location-choice__feature-text">
+                                Тематические залы
+                            </p>
+                        </li>
+                        <li class="location-choice__feature">
+                            <div class="location-choice__feature-img">
+                                <img src="@img/icons-mini/Illustration2.svg" alt="Image">
+                            </div>
+                            <p class="location-choice__feature-text">
+                                Профессиональный звук и свет
+                            </p>
+                        </li>
+                        <li class="location-choice__feature">
+                            <div class="location-choice__feature-img">
+                                <img src="@img/icons-mini/Illustration3.svg" alt="Image">
+                            </div>
+                            <p class="location-choice__feature-text">
+                                Масштабный реквизит
+                            </p>
+                        </li>
+                        <li class="location-choice__feature">
+                            <div class="location-choice__feature-img">
+                                <img src="@img/icons-mini/Illustration4.svg" alt="Image">
+                            </div>
+                            <p class="location-choice__feature-text">
+                                Тематический банкетный зал
+                            </p>
+                        </li>
+                    </ul>
+                    <include src="@components/custom/customButton/custombutton.html" locals='{
+                        "text": "Посмотреть идеи",
+                        "icon": "custombutton"
+                    }'></include>
+                </div>
+                <div class="location-choice__media">
+                    <img class="location-choice__hero" src="@img/people-swiper/swiperImg1.jpg"
+                        alt="Наша тематическая площадка">
+
+                    <div class="location-choice__slider swiper">
+                        <div class="swiper-wrapper"></div>
+                    </div>
+
+                    <div class="location-choice__thumbs">
+                        <div class="thumbs-slider">
+                            <div class="thumbs-container">
+                                <img src="@img/people-swiper/swiperImg2.jpg" alt="Миниатюра 2" />
+                                <img src="@img/people-swiper/swiperImg3.jpg" alt="Миниатюра 3" />
+                                <img src="@img/people-swiper/swiperImg4.jpg" alt="Миниатюра 4" />
+                                <img src="@img/people-swiper/swiperImg5.jpg" alt="Миниатюра 5" />
+                            </div>
+
+                        </div>
+                        <div class="location-choice__navigation">
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-pagination"></div>
+                            <div class="swiper-button-next"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Второй слайд (с обратным порядком) -->
+        <div class="location-choice__slide location-choice__slide--secondary">
+            <div class="location-choice__grid location-choice__grid--reverse">
+                <div class="location-choice__media">
+                    <img class="location-choice__hero" src="@img/people-swiper/swiperImg6.jpg"
+                        alt="Наша тематическая площадка">
+
+                    <div class="location-choice__slider swiper">
+                        <div class="swiper-wrapper"></div>
+                    </div>
+
+                    <div class="location-choice__thumbs">
+                        <div class="thumbs-slider"> 
+                            <div class="thumbs-container">
+                                <img src="@img/people-swiper/swiperImg7.jpg" alt="Миниатюра 2" />
+                                <img src="@img/people-swiper/swiperImg8.jpg" alt="Миниатюра 3" />
+                                <img src="@img/people-swiper/swiperImg9.jpg" alt="Миниатюра 4" />
+                                <img src="@img/people-swiper/swiperImg10.jpg" alt="Миниатюра 5" />
+                            </div>
+                        </div>
+                        <div class="location-choice__navigation">
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-pagination"></div>
+                            <div class="swiper-button-next"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="location-choice__panel">
+                    <div class="location-choice__panel-header">
+                        <div class="location-choice__number">2</div>
+                        <h3 class="location-choice__slide-title">Любая ваша площадка</h3>
+                    </div>
+                    <ul class="location-choice__features">
+                        <li class="location-choice__feature">
+                            <div class="location-choice__feature-img">
+                                <img src="@img/icons-mini/Illustration5.svg" alt="Image">
+                            </div>
+                            <p class="location-choice__feature-text">
+                                Любое место и пространство
+                            </p>
+                        </li>
+                        <li class="location-choice__feature">
+                            <div class="location-choice__feature-img">
+                                <img src="@img/icons-mini/Illustration6.svg" alt="Image">
+                            </div>
+                            <p class="location-choice__feature-text">
+                                Любое число участников
+                            </p>
+                        </li>
+                        <li class="location-choice__feature">
+                            <div class="location-choice__feature-img">
+                                <img src="@img/icons-mini/Illustration7.svg" alt="Image">
+                            </div>
+                            <p class="location-choice__feature-text">
+                                Специальный реквизит
+                            </p>
+                        </li>
+                        <li class="location-choice__feature">
+                            <div class="location-choice__feature-img">
+                                <img src="@img/icons-mini/Illustration8.svg" alt="Image">
+                            </div>
+                            <p class="location-choice__feature-text">
+                                Все необходимое оборудование
+                            </p>
+                        </li>
+                    </ul>
+                    <include src="@components/custom/customButton/custombutton.html" locals='{
+                        "text": "Посмотреть идеи",
+                        "icon": "custombutton"
+                    }'></include>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,168 @@
+body::after {
+	content: "";
+	background-color: rgba(0, 0, 0, 0.5);
+	position: fixed;
+	width: 100%;
+	height: 100%;
+	top: 0;
+	left: 0;
+	opacity: 0;
+	transition: opacity 0.8s ease 0s;
+	pointer-events: none;
+	z-index: 1;
+}
+[data-fls-menu-open] body::after {
+	opacity: 1;
+}
+
+.menu {
+	display: flex;
+	flex: 1 1 auto;
+	gap: 5px;
+	@media (max-width:toEm(1500)){
+		flex: none;  
+	}
+	// .menu__icon
+	// .menu__body
+	&__body {
+		display: flex;
+		justify-content: space-between;
+		width: 100%;
+		gap: 5px;
+		.logo__block{
+			display: none;
+		}
+		@media (max-width: toEm(1500)) {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			gap: 10px;
+			position: fixed;
+			width:  40%;
+			height: 100vh;
+			right: -100%;
+			top: 0;
+			overflow: auto;
+			padding: 50px 20px 30px 20px;
+			transition: right 0.3s;
+			background-color: var(--background);
+			
+			&::before {
+				content: "";
+				position: fixed;
+				width: 100%;
+				height: 70px;
+				right: -100%;
+				top: 0;
+				transition: left 0.3s;
+				z-index: 2;
+			}
+			[data-fls-menu-open] & {
+				right: 0;
+				&::before {
+					left: 0;
+				}
+			}
+			.logo__block {
+				display: block;
+				height: auto;
+				margin: 0 auto 50px 0;
+			}
+		}
+		@media (max-width:toEm($tabletBig)){
+			width:  60%;
+		}
+		@media (max-width:toEm($mobile)){
+			  width: 100%;
+		}
+	}
+	// .menu__list
+	&__list {
+		[data-fls-menu-open] & {
+			width: 100%;
+			align-items: normal;
+			justify-content: flex-start;
+		}
+		display: flex;
+		flex: 1 1 auto;
+   		align-self: center;
+   		justify-content: center;
+		align-items: center;
+		flex-direction: row;
+		gap: var(--spacing-md);
+		@media (max-width: toEm(1500)) {
+			flex-direction: column;	
+		}
+	}
+	// .menu__item
+	&__item {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-xs);
+		cursor: pointer;
+	}
+
+	&__arroy{
+		display: flex;
+		width: 24px;
+		height: 24px;
+		align-items: center;
+		justify-content: center;
+	}
+	// .menu__link
+	&__link {
+		font-family: var(--codec-Pro);
+		@media (max-width: toEm($mobile)) {
+		}
+	}
+}
+
+//Burger Icon
+.icon-menu {
+	display: none;
+	@media (max-width: toEm(1500)) {
+		display: block;
+		position: relative;
+		width: toRem(30);
+		height: toRem(18);
+		z-index: 5;
+		@media (any-hover: none) {
+			cursor: default;
+		}
+		span,
+		&::before,
+		&::after {
+			content: "";
+			transition: all 0.3s ease 0s;
+			right: 0;
+			position: absolute;
+			width: 100%;
+			height: 2px;
+			background-color: #000;
+		}
+		&::before {
+			top: 0;
+		}
+		&::after {
+			bottom: 0;
+		}
+		span {
+			top: calc(50% - 1px);
+		}
+		[data-fls-menu-open] & {
+			span {
+				width: 0;
+			}
+			&::before {
+				top: calc(50% - 1px);
+				transform: rotate(-45deg);
+			}
+			&::after {
+				bottom: calc(50% - 1px);
+				transform: rotate(45deg);
+			}
+		}
+	}
+}

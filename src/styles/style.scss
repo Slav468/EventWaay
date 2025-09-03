@@ -1,0 +1,180 @@
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// Підключення CSS-змінних
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+@use "includes/variables.css";
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// Підключення загальних віддалених шрифтів (Google Fonts)
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// Стилі тега BODY
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+body {
+	min-width: #{$minWidth}px;
+	color: $mainColor;
+	font-family: $fontFamily;
+	font-size: #{$fontSize}px;
+
+	// Скролл заблоковано
+	[data-fls-scrolllock] & {
+		overflow: hidden;
+		touch-action: none;
+		overscroll-behavior: none;
+	}
+
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// Оболонка WRAPPER
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+.wrapper {
+	min-height: 100%;
+	display: flex;
+	flex-direction: column;
+	overflow: clip;
+	// Притискаємо footer
+	> main {
+		flex: 1 1 auto;
+	}
+	// Фікс для слайдерів
+	> * {
+		min-width: 0;
+	}
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// Обмежуючий контейнер
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+// Стилі будуть застосовуватись до
+// всіх класів, що містять *__container
+// Наприклад header__container, main__container і т.п.
+// Сніппет (HTML): cnt
+
+@if ($responsiveType==1) {
+	// Чуйна
+	[class*="__container"] {
+		@if ($maxWidthContainer>0) {
+			max-width: #{$containerWidth}px;
+			margin: 0 auto;
+		}
+		@if ($containerPadding>0) {
+			@if ($maxWidthContainer>0) {
+				padding-left: #{math.div($containerPadding, 2)}px;
+				padding-right: #{math.div($containerPadding, 2)}px;
+			} @else {
+				@include adaptiveValue("padding-left", math.div($containerPadding, 2), 15);
+				@include adaptiveValue("padding-right", math.div($containerPadding, 2), 15);
+			}
+		}
+	}
+} @else {
+	// Брейк-поїнтами
+	[class*="__container"] {
+		margin: 0 auto;
+		@if ($maxWidthContainer>0) {
+			max-width: #{$maxWidthContainer}px;
+		} @else {
+			@if ($containerPadding>0) {
+				padding-left: #{math.div($containerPadding, 2)}px;
+				padding-right: #{math.div($containerPadding, 2)}px;
+			}
+		}
+		@media (max-width: toEm($pc)) {
+			max-width: 970px;
+		}
+		@media (max-width: toEm($tablet)) {
+			max-width: 750px;
+		}
+		@media (max-width: toEm($mobile)) {
+			max-width: none;
+			@if ($containerPadding>0 and $maxWidthContainer>0) {
+				padding-left: #{math.div($containerPadding, 2)}px;
+				padding-right: #{math.div($containerPadding, 2)}px;
+			}
+		}
+	}
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// Загальні стилі для усього сайту
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+$lh14: 22.4;
+$lh13: 20.8;
+$lh12: 19.2;
+$lh11: 17.6;
+$lh1: 16;
+
+h1 {
+    font-family: var(--axiforma);
+    @include adaptiveValue("font-size", 60, 34);
+
+    font-style: normal;
+    font-weight: 700;
+}
+h2{
+    @include adaptiveValue("font-size", 50, 30);
+    font-style: normal;
+    font-weight: 500;
+}
+h2.italic{
+    @include adaptiveValue("font-size", 50, 30);
+    font-style: italic;
+    font-weight: 500;
+}
+h3{
+    @include adaptiveValue("font-size", 35, 25);
+    font-style: normal;
+}
+
+h3.bold{
+    @include adaptiveValue("font-size", 35, 25);
+    font-style: normal;
+    font-weight: 700;
+}
+h3.italic{
+    @include adaptiveValue("font-size", 35, 25);
+    font-style: italic;
+    font-weight: 400;
+}
+h4{
+    @include adaptiveValue("font-size", 30, 20);
+    font-style: normal;
+}
+
+
+
+.subheading{
+    font-family: var(--axiforma);
+	@include adaptiveValue("font-size", 32, 24);
+    font-weight: medium;
+    font-style: italic;
+} 
+
+
+.text-p1-24{
+    @include adaptiveValue("font-size", 24, 20);
+	font-weight: 500
+}
+
+.text-p2-20{
+    @include adaptiveValue("font-size", 20, 16);
+	@media (max-width:toEm($mobile)){
+		font-weight: 400;
+	}
+}
+
+.text-p3-16{
+    @include adaptiveValue("font-size", 16, 12);
+	@media (max-width:toEm($mobile)){
+		font-weight: 400;
+	}
+}
+
+.hero__block-position {
+    position: absolute;
+    right: 30px;
+    bottom: 30px;
+}

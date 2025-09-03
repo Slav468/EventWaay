@@ -1,0 +1,39 @@
+.custombutton {
+    display: flex;
+    align-items: center;
+    transition: var(--transition-normal);
+    &:hover {
+        .custombutton__first {
+            background-color: var(--background);
+        }
+        .custombutton__second {
+            background-color: var(--background);
+    
+        }
+    
+    }
+    &__first {
+        transition: var(--transition-normal);
+        font-family: var(--codec-Pro);
+        font-weight: 400;
+        background-color: var(--surface);
+        color: var(--color-defult);
+        padding: var(--spacing-md) var(--spacing-2xl);
+        border-radius: var(--radius-lg);
+        line-height: var(--line-height-loose);
+    }
+    &__second {
+        transition: var(--transition-normal);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--surface);
+        border-radius: 50%;
+        width: var(--button-size);
+        height: var(--button-size);
+        svg {
+            width: var(--button-icon-size);
+            height: var(--button-icon-size);
+        }
+    }
+}

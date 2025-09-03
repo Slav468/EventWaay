@@ -1,0 +1,184 @@
+.dreamholiday {
+
+    // .dreamholiday__container
+
+    &__container {
+    }
+
+    // .dreamholiday__block
+
+    &__block {
+        @include adaptiveValue("margin-bottom", 40, 24);
+    }
+
+    // .dreamholiday__main--text
+
+    &__main--text {
+        @include adaptiveValue("font-size", 50, 30);
+    }
+
+    // .dreamholiday__second--text
+
+    &__second--text {
+        @include adaptiveValue("font-size", 50, 30);
+        @include adaptiveValue("padding-left", 135, 0);
+    }
+
+    // .dreamholiday__cards
+
+    &__cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        @media (max-width: toEm($tablet)) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        @media (max-width: toEm($mobile)) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    // .dreamholiday__card
+
+    &__card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        border-radius: 24px;
+        background-color: #f6f6f8;
+        padding: 10px;
+        padding-top: 0;
+        background-color: var(--primary);
+    }
+
+    // .dreamholiday__card-head
+
+    &__card-head {
+        position: relative;
+        background-color: var(--surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 30px;
+        padding: 26px;
+        outline: 3px dashed var(--secondary);
+        outline-offset: -10px;
+        z-index: 0;
+        top: 10px;
+    }
+
+    // .dreamholiday__category
+
+    &__category {
+        height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 30px;
+        background-color: var(--secondary);
+        color: var(--background);
+        padding: 10px 20px;
+    }
+
+    // .dreamholiday__category-text
+
+    &__category-text {
+        white-space: nowrap;
+    }
+
+    // .dreamholiday__card-media
+
+    &__card-media {
+        overflow: hidden;
+        z-index: 1;
+        border-top-left-radius: 24px;
+        border-top-right-radius: 24px;
+        @include adaptiveValue("margin-bottom", 16, 12);
+    }
+
+    // .dreamholiday__card-body
+
+    &__card-body {
+        display: flex;
+        flex-direction: column;
+        border-radius: 30px;
+        padding: 26px;
+        gap: 9px;
+        background-color: var(--surface);
+        outline: 3px dashed var(--secondary);
+        outline-offset: -10px;
+        position: absolute;
+        bottom: 0px;
+        left: 0;
+        margin: 10px;
+        z-index: 2;
+    }
+
+    // .dreamholiday__card-desc
+
+    &__card-desc {
+        color: var(--primary);
+    }
+
+    // .dreamholiday__card-action
+
+    &__card-action {
+        display: flex;
+        align-items: center;
+        position: relative;
+        .custombutton{
+            width: 100%;
+            &__first{
+                width: 90%;
+            }
+            &__first, &__second{
+                background-color: var(--background);
+            }
+            &:hover{
+                .custombutton__first, .custombutton__second{
+                    background-color: var(--primary);
+                   
+                }
+            }
+        }
+
+        &-img{
+            position: absolute;
+            right: 70px;
+            top: 25%;        
+        }
+    }
+
+    // .dreamholiday__card-button
+
+    &__card-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: 0;
+        border-radius: 9999px;
+        cursor: pointer;
+        background-color: #ffffff;
+        color: #0d0d16;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        @include adaptiveValue("padding-left", 24, 16);
+        @include adaptiveValue("padding-right", 24, 16);
+        @include adaptiveValue("height", 56, 44);
+    }
+
+    // .dreamholiday__card-button-text
+
+    &__card-button-text {
+        font-weight: 600;
+    }
+
+    // .dreamholiday__card-button-icon
+
+    &__card-button-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: #f1f1f4;
+    }
+}
