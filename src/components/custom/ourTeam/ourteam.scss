@@ -1,0 +1,141 @@
+.ourteam {
+
+    // .ourteam__container
+
+    &__container {
+    }
+
+    // .ourteam__title-block
+
+    &__title-block {
+        @include adaptiveValue("margin-bottom", 70, 50);
+        .subheading{
+            @include adaptiveValue("padding-left", 135, 0);
+        }
+    }
+
+    // .ourteam__content
+
+    &__content {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+        overflow-x: auto;
+        
+    }
+
+    // .ourteam__content--block
+
+    &__content--block {
+        @include adaptiveValue("min-width", 400, 320);
+        max-width: fit-content;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        border-radius: 30px;
+        background-color: var(--surface);
+        padding: 30px;
+        transition: all 0.2s ease-in-out;
+        &:hover{
+            scale: 1.01;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+    }
+
+    // .ourteam__content--block-title
+
+    &__content--block-title {
+    }
+
+    // .ourteam__content--block--img
+
+    &__content--block--img {
+    }
+
+    // .ourteam__content--block--text
+
+    &__content--block--text {
+        max-width: 324px;
+    }
+
+    // .ourteam__content--block--buttons
+
+    &__content--block--buttons {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    // .ourteam__content--button
+
+    &__content--button {
+        padding: 10px;
+        border-radius: 30px;
+    }
+}
+
+
+ /* Контейнер для бесконечной прокрутки */
+ .ourteam__content {
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+/* Внутренний контейнер с дублированным контентом */
+.ourteam__content-inner {
+    display: flex;
+    animation: scroll-horizontal 30s linear infinite;
+    width: max-content;
+    gap: 20px;
+}
+
+/* Пауза при наведении */
+.ourteam__content:hover .ourteam__content-inner {
+    animation-play-state: paused;
+}
+
+/* Анимация прокрутки */
+@keyframes scroll-horizontal {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Обертка для блоков (исходные + дубликаты) */
+.ourteam__content--block-wrapper {
+    display: flex;
+    gap: 20px;
+}
+
+
+/* Градиенты по краям для визуального эффекта */
+.ourteam__content::before,
+.ourteam__content::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 30px;
+    z-index: 2;
+    pointer-events: none;
+}
+    
+
+.ourteam__content::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+}
+
+.ourteam__content::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+}

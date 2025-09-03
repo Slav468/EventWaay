@@ -2,14 +2,12 @@
 
     // .popularholiday__container
 
-    &__container {
-    }
-
     // .popularholiday__title-block
 
     &__title-block {
         @include adaptiveValue("margin-bottom", 70, 50);
-        .subheading{
+
+        .subheading {
             @include adaptiveValue("padding-left", 135, 0);
         }
     }
@@ -21,11 +19,15 @@
         align-items: center;
         flex-direction: row;
         gap: 20px;
+        @media (max-width:toEm($mobile)){
+            flex-direction: column; 
+        }
     }
 
     // .popularholiday__content--first
 
-    &__content--first, &__content--second {
+    &__content--first,
+    &__content--second {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -64,11 +66,6 @@
         position: relative;
     }
 
-    // .popularholiday__content--second
-
-    &__content--second {
-    }
-
     // .popularholiday__content--second-button
 
     &__content--second-button {
@@ -76,25 +73,36 @@
         bottom: 20px;
         left: 20px;
         width: 50%;
-        .custombutton{
+        @media (max-width:toEm($mobile)){
+            width: 80%;
+        }
+        .custombutton {
             width: 100%;
-            &__first{
+
+            &__first {
                 width: 80%;
             }
-            &__first, &__second{
+
+            &__first,
+            &__second {
                 background-color: var(--background);
             }
-            &:hover{
-                .custombutton__first, .custombutton__second{
+
+            &:hover {
+
+                .custombutton__first,
+                .custombutton__second {
                     background-color: var(--primary);
-                   
+
                 }
             }
         }
+
     }
 }
-.popularholiday__content--second{
-    .popularholiday__content--title{
+
+.popularholiday__content--second {
+    .popularholiday__content--title {
         color: var(--secondary);
     }
 }

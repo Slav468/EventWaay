@@ -1,0 +1,95 @@
+.formulacreation {
+
+    // .formulacreation__container
+
+    &__container {
+    }
+
+    // .formulacreation__title-block
+
+    &__title-block {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        justify-content: space-between;
+        position: relative;
+        @media (max-width:toEm($tabletBig)){
+            flex-direction: column; 
+        }
+    }
+
+    // .formulacreation__title-block--container
+
+    &__title-block--container {
+        @include adaptiveValue("margin-bottom", 70, 50);
+        .subheading{
+            @include adaptiveValue("padding-left", 470, 0);
+        }
+    }
+
+    //formulacreation__title--block
+
+    &__title--block{
+        position: absolute;
+        top: 10px;
+        right: 120px;
+        margin-bottom: 10px;
+        @media (max-width:toEm($tabletBig)){
+              position: static;
+        }
+    }
+
+    // .formulacreation__title-img
+
+    &__title-img {
+        max-width: 323px;
+        height: fit-content;
+        background-color: var(--secondary);
+        color: var(--background);
+        padding: 20px;
+        border-radius: 30px;
+    }
+
+    // .formulacreation__content--title--block
+
+    &__content--title--block {
+        position: relative;
+        top: -10px;
+        max-width: 323px;
+        height: fit-content;
+        background-color: var(--primary);
+        color: var(--background);
+        padding: 20px;
+        border-radius: 30px;
+        @include adaptiveValue("left", 100, 15);
+    }
+
+    // .formulacreation__content
+
+    &__content--form {
+        background-color: var(--surface);
+        border-radius: 30px;
+        width: 100%;
+        height: 700px;
+        @include adaptiveValue("height", 600, 500);
+    }
+
+    // .formulacreation__content--title
+
+    &__content--title {
+    }
+
+    // .formulacreation__content--title--text
+
+    &__content--title--text {
+        color: var(--primary);
+        @include adaptiveValue("margin-bottom", 50, 30);
+        @include adaptiveValue("font-size", 30, 20);
+        span{
+            color: var(--secondary);
+        }
+    }
+
+
+}
+

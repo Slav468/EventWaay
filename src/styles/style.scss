@@ -189,12 +189,24 @@ h4{
 	color: var(--background);
 }
 
-.secondary{
-	background-color: var(--secondary);
-	color: var(--background);
-}
-
 .primary{
 	background-color: var(--primary);
 	color: var(--background);
+}
+
+
+.smooth-invisible-scroll {
+	overflow: auto;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+	scroll-behavior: smooth;
+}
+
+.smooth-invisible-scroll::-webkit-scrollbar {
+	display: none;
+}
+
+
+.smooth-invisible-scroll {
+	-webkit-overflow-scrolling: touch;
 }
