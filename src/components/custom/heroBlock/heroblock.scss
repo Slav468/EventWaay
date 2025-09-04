@@ -20,6 +20,7 @@
 		}
 		
 		h2{
+			display: inline;
 			position: relative;
 			font-size: clamp(18px, 3vw, 32px);
 			line-height: 1.2;
@@ -120,12 +121,12 @@
 			  width: 100%;
 			  max-width: none;
 			  min-height: 488px;
-			  max-height: 488px;
+
 		}
 
 		@media (max-width:toEm($mobile)){
 			@include adaptiveValue("min-height", 488, 234);
-			@include adaptiveValue("max-height", 488, 234);
+
 		}
 
 		
@@ -158,6 +159,9 @@
 			@media (max-width:toEm($tabletBig)){
 				padding-bottom: 110px;
 				max-height: 488px;
+			}
+			@media (max-width:toEm($mobile)){
+				max-height: none;
 			}
 			&-text {
 				font-family: var(--axiforma);
@@ -198,7 +202,7 @@
 			}
 			@media (max-width:toEm($mobile)){
 				display: flex;
-				min-height: 426px;
+				min-height: 426px !important;
 				max-height: 426px;
 				grid-column: none;
 				grid-template-columns: none;
@@ -248,6 +252,9 @@
 		flex: 1;
 		@media (max-width:toEm($tabletBig)){
 			 max-height: 203px; 
+		}
+		@media (max-width:toEm($mobile)){
+			max-height: none;  
 		}
 		h3 {
 			font-size: var(--font-size-large);

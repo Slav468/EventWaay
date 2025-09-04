@@ -41,8 +41,8 @@
     }
 		.swiper-wrapper{
 			align-items: flex-start !important;
-			padding-top: 15px !important;
-			height: 100%;
+      @include adaptiveValue("padding-top", 15, 10);
+
 		}
     .swiper {
         width: 100%;
@@ -55,14 +55,14 @@
         background-size: cover;
         width: auto;
         height: 100% !important;
-        @include adaptiveValue("width", 314, 230);
+        @include adaptiveValue("width", 314, 225);
 				transition: padding-top .3s ease-in;
         img{
-            width: 265px;
-            @include adaptiveValue("width", 265, 230);
+            width: 100%;
+            // @include adaptiveValue("width", 265, 230);
         }
         &-active {
-            @include adaptiveValue("width", 314, 230);
+            @include adaptiveValue("width", 314, 225);
             @include adaptiveValue("height", 679, 498);
 						transition: padding-top .3s ease-in;
             z-index: 10;

@@ -27,7 +27,7 @@
     // .ourteam__content--block
 
     &__content--block {
-        @include adaptiveValue("min-width", 400, 320);
+        @include adaptiveValue("min-width", 385, 300);
         max-width: fit-content;
         display: flex;
         flex-direction: column;
@@ -39,7 +39,7 @@
         padding: 30px;
         transition: all 0.2s ease-in-out;
         &:hover{
-            scale: 1.01;
+            scale: 0.99;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
         }
     }
@@ -75,6 +75,7 @@
     &__content--button {
         padding: 10px;
         border-radius: 30px;
+        white-space: nowrap;
     }
 }
 
