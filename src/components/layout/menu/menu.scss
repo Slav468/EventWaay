@@ -15,6 +15,11 @@ body::after {
 	opacity: 1;
 }
 
+[data-fls-menu-open] .header__container{
+	transition: background-color 0.8s ease 0s;
+	background-color: rgba(0, 0, 0, 0.5);
+}
+
 .menu {
 	display: flex;
 	flex: 1 1 auto;

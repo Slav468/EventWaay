@@ -101,7 +101,6 @@ function initLocationChoiceSliders() {
             
             on: {
                 init: function() {
-                    console.log(`Swiper ${slideIndex + 1} initialized`);
                     // Обновляем активное состояние миниатюр
                     updateThumbActiveState(this.activeIndex);
                     // Прокручиваем миниатюры к активному слайду

@@ -1,4 +1,18 @@
-<form data-fls-form="ajax" data-fls-form-popup="popup" method="POST" action="php/sendmail" method="POST">
-	<input required type="email" name="form[email]" data-fls-form-errtext="Error" placeholder="E-mail" class="input">
-	<button type="submit" class="button">Send</button>
+<link rel="stylesheet" href="@components/forms/form/form.scss">
+
+<form data-fls-form="ajax" data-fls-form-popup="popup" method="POST" action="" data-fls-form="ajax" class="form">
+	<input required type="text" name="form[text]" data-fls-form-errtext="Введите ваше имя" placeholder="Введите ваше имя" class="input input--name">
+	<input required type="tel" name="form[tel]" data-fls-form-errtext="Введите ваш телефон" placeholder="Введите телефон" class="input input--tel">
+
+	<button  type="submit" data-fls-custombutton class="custombutton form-button">
+		<span class="custombutton__first">
+			Получить предложение
+		</span>
+		<span class="custombutton__second">
+			<svg>
+				<use xlink:href="__spritemap#sprite-custombutton"></use>
+			</svg>
+		</span>
+	</button>
+	<div class="policy--text">Нажимая кнопку «Получить предложение», вы подтверждаете своё согласие на обработку <a href="/">Персональных данных</a></div>
 </form>

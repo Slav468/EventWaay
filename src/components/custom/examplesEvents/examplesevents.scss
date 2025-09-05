@@ -36,8 +36,12 @@
         gap: 10px;
 				background-color: var(--surface);
 				border-radius: 30px;
-				width: 300px;
+				max-width: 300px;
 				padding: 10px;
+        @media (max-width:toEm($mobile)){
+          min-width: 250px;
+          padding: 0px;
+      }
     }
 		.swiper-wrapper{
 			align-items: flex-start !important;
@@ -49,14 +53,17 @@
 				display: flex;
 				flex-direction: column;
 				align-items: center;
+        @include adaptiveValue("gap", 100, 60);
       .swiper-slide {
+        position: relative;
+        top: 0;
 				user-select: none;
         background-position: center;
         background-size: cover;
         width: auto;
         height: 100% !important;
         @include adaptiveValue("width", 314, 225);
-				transition: padding-top .3s ease-in;
+				transition: top .3s ease-in;
         img{
             width: 100%;
             // @include adaptiveValue("width", 265, 230);
@@ -64,7 +71,7 @@
         &-active {
             @include adaptiveValue("width", 314, 225);
             @include adaptiveValue("height", 679, 498);
-						transition: padding-top .3s ease-in;
+						transition: top .3s ease-in;
             z-index: 10;
             img{
                 width: 314px;
@@ -72,8 +79,9 @@
         }
 
         &-prev, &-next {
-            @include adaptiveValue("padding-top", 70, 30);
-						transition: padding-top 0.5s ease-in;
+            position: relative;
+            @include adaptiveValue("top", 70, 30);
+						transition: top 0.5s ease-in;
         }
     
     }
@@ -87,9 +95,10 @@
       }
     }
 
-		.swiper-button-prev,
+  .swiper-button-prev,
   .swiper-button-next {
     position: static !important;
+    min-width: 40px;
     width: 40px !important;
     height: 40px !important;
     margin-top: 0 !important;
@@ -104,6 +113,9 @@
   .swiper-button-next:after {
     font-size: x-large !important;
     color: var(--primary) !important;
+    @media (max-width:toEm($mobile)){
+      font-size: 16px !important;
+    }
   }
 
   .swiper-pagination {
@@ -122,9 +134,7 @@
     background: var(--background) !important;
     opacity: 1 !important;
 
-    @media (max-width:toEm($mobile)) {
-      background-color: var(--surface) !important;
-    }
+
   }
 
   .swiper-pagination-bullet-active {
@@ -132,9 +142,7 @@
     border-radius: 3px !important;
     background: var(--background) !important;
 
-    @media (max-width:toEm($mobile)) {
-      background-color: var(--surface) !important;
-    }
+
   }
 
 }

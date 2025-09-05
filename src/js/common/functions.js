@@ -155,7 +155,7 @@ export let bodyLock = (delay = 500) => {
 			lockPaddingElement.style.paddingRight = lockPaddingValue
 		});
 
-		document.body.style.paddingRight = lockPaddingValue
+
 		document.documentElement.setAttribute("data-fls-scrolllock", '')
 
 		bodyLockStatus = false

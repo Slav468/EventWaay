@@ -1,0 +1,117 @@
+.faq {
+
+    // .faq__container
+
+    &__container {
+    }
+
+    // .faq__title-text
+
+    &__title-text {
+        @include adaptiveValue("padding-bottom", 70, 50);
+        .subheading{
+            @include adaptiveValue("padding-left", 135, 0);
+        }
+    }
+}
+.faq-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+    counter-reset: item;
+    @media (max-width:toEm($tabletBig)){
+        grid-template-columns: repeat(2, 1fr);
+    }
+    @media (max-width:toEm($mobile)){
+        grid-template-columns: none;
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+    }
+}
+
+.faq-item {
+    min-width: 85%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--primary);
+    padding: 30px;
+    border-radius: 50px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    min-height: 410px;
+}
+
+.faq-item:hover {
+    transform: scale(0.98);
+}
+
+.faq-number {
+    @include adaptiveValue("font-size", 35, 25);
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    &::before{
+        counter-increment: item;
+        content: "/" counter(item, decimal-leading-zero);
+    }
+}
+
+.faq-question {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.faq-answer {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+.faq-content{
+    padding-right: 45px;
+    position: relative;
+}
+
+.faq-button{
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    cursor: pointer;
+}
+
+.faq-item-surface{
+    background-color: var(--surface);
+	color: var(--secondary);
+    fill: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.faq-item-secondary{
+    background-color: var(--secondary);
+}
+
+.faq-item-button{
+    display: flex;
+    align-items: flex-end;
+    .custombutton {
+        width: 100%;
+        &__first {
+            width: 80%;
+        }
+    }
+}
