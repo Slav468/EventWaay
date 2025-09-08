@@ -1,0 +1,108 @@
+.holidaysorganizeprise {
+
+    // .holidaysorganize__container
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        @include adaptiveValue("gap", 140, 100);
+    }
+
+    // .holidaysorganize__block
+
+    &__block {
+        .holidaysorganize__main--text {
+            margin-bottom: 10px;
+        }
+        .holidaysorganize__second--text{
+            @include adaptiveValue("padding-left", 135, 0);
+        }
+    }
+
+    // .holidaysorganize__main
+
+    &__main {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+        @media (max-width:toEm($tabletBig)){
+            flex-direction: column;
+            @include adaptiveValue("gap", 100, 70);
+        }
+    }
+
+    // .holidaysorganize__main--block
+
+    &__main--block {
+        position: relative;
+        width: 100%;
+        border-radius: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+        padding: 50px 30px;
+        background-color: var(--surface);
+        @media (max-width:toEm($tabletBig)){
+            max-width: none;
+            flex-direction: row;
+            align-items: center;
+        }
+        @media (max-width:toEm($mobile)){
+            flex-direction: column;
+        }
+    }
+
+    // .holidaysorganize__main--title
+
+    &__main--title {
+        position: absolute;
+        top: -50px;
+        background-color: var(--primary);
+        padding: 30px;
+        border-radius: 30px;
+        color: var(--background);
+    }
+
+    // .holidaysorganize__main--img
+
+
+
+    // .holidaysorganize__main--section
+
+    &__main--section {
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+    }
+
+    // .holidaysorganize__main--section-block
+
+    &__main--section-block {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 15px;
+    }
+
+    // .holidaysorganize__main--section-img
+
+    &__main--section-img {
+        @include adaptiveValue("max-width", 100, 50);
+    }
+
+
+    .custombutton{
+        &__first{
+            width: 90%;
+        }
+        &__first, &__second{
+            background-color: var(--background);
+        }
+        &:hover{
+            .custombutton__first, .custombutton__second{
+                background-color: var(--primary);
+               
+            }
+        }
+    }
+}

@@ -6,7 +6,10 @@
         background-color: var(--background);
         border-radius: 20px;
         padding: 20px;
-        outline: none;
+        outline: 1px solid var(--disabled);
+        &:active{
+
+        }
     }
 
     .input--name {}
@@ -27,7 +30,6 @@
         }
 
         &:hover {
-
             .custombutton__first,
             .custombutton__second {
                 background-color: var(--primary);
@@ -39,6 +41,8 @@
 
     .policy--text {
         @include adaptiveValue("font-size", 16, 12);
+        font-style: oblique;
+        padding-top: 10px;
         a{
             text-decoration: underline;
             @media (any-hover: hover){

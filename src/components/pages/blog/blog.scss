@@ -1,0 +1,10 @@
+.page > section{
+    @include adaptiveValue("margin-bottom", 150, 90);
+}
+
+
+.page--blog{
+    .hero__content-bottom{
+        display: none;
+    }
+}

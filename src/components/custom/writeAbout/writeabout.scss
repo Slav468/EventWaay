@@ -1,0 +1,96 @@
+.writeabout {
+
+    // .writeabout__container
+
+    &__container {
+    }
+
+    // .writeabout__title-block
+
+    &__title-block {
+        @include adaptiveValue("font-size", 48, 24);
+        @include adaptiveValue("margin-bottom", 70, 50);
+        .subheading{
+            @include adaptiveValue("padding-left", 135, 0);
+        }
+    }
+
+    // .writeabout__content
+
+    &__content {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    // .writeabout__content--block
+
+    &__content--block {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        max-width: 520px;
+        max-height: 310px;
+        width: 100%;
+        height: 100%;
+        border-radius: 30px;
+        padding: 30px;
+        @media (max-width:toEm($mobile)){
+            max-height: none;
+        }
+
+    }
+
+    // .writeabout__content--block-text
+
+    &__content--block-text {
+        color: var(--background);
+        @include adaptiveValue("font-size", 30, 25);
+    }
+
+    // .writeabout__content--block-bottom
+
+    &__content--block-bottom {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+        @media (max-width:toEm($mobile)){
+            align-items: center;
+            flex-direction: column-reverse;
+            gap: 30px;
+            .custombutton{
+                width: 100%;
+                .custombutton__first{
+                    width: 90%;
+                }
+            }
+        }
+    }
+
+    // .writeabout__content--block-bottom-img
+
+    &__content--block-bottom-img {
+    }
+
+    .surface{
+        .writeabout__content--block-text{
+            color: var(--color-defult);
+        }
+        .custombutton{
+            &__first, &__second{
+                background-color: var(--background);
+            }
+            &:hover{
+                .custombutton__first, .custombutton__second{
+                    background-color: var(--primary);
+                    color: var(--background);
+                    fill: var(--background);
+                }
+            } 
+        }
+    }
+}

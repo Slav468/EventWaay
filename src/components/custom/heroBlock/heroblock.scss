@@ -11,7 +11,7 @@
 	}
 	&__title-block{
 		position: relative;
-		@include adaptiveValue("padding-left", 135, 0);
+		@include adaptiveValue("margin-bottom", 70, 50);
 		h1{
 			max-width: 860px;
 			line-height: 1.1;
@@ -75,7 +75,9 @@
 		align-items: center;
 		gap: var(--spacing-sm);
 		flex-shrink: 1;
+		
 		&--img{
+			transition: all 0.2s ease-in-out;
 			height: auto;
 			width: 100%;
 			@include adaptiveValue("max-width", 138, 110);
@@ -83,10 +85,14 @@
 				width: 100%;
 				height: auto;
 				aspect-ratio: 1/1;
+				animation: rotate 10s linear infinite;
 			}
-
+			&:hover{
+				transform: scale(1.1);
+			}
 		}
 	}
+
 
 	&__content-bottom {
 		position: relative;
@@ -116,7 +122,10 @@
 		display: flex;
 		flex-direction: column;
 		overflow: hidden;
-
+		transition: all 0.2s ease-in-out ;
+		&:hover{
+			transform: scale(1.01);
+		}
 		@media (max-width:toEm($tabletBig)){
 			  width: 100%;
 			  max-width: none;

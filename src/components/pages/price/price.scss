@@ -1,0 +1,9 @@
+.page > section{
+    @include adaptiveValue("margin-bottom", 150, 90);
+}
+
+.page--price{
+    .formulacreation__title--block{
+        display: none;
+    }
+}

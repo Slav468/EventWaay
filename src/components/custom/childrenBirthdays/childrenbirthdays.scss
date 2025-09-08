@@ -1,0 +1,132 @@
+.childrenbirthdays {
+
+    // .childrenbirthdays__container
+
+    &__container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    // .childrenbirthdays__first
+
+    &__first{
+        max-width: 60%;
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+        @media (max-width:toEm($mobile)){
+            max-width: 100%;
+       }
+    }
+    
+    // .childrenbirthdays__title
+
+    &__title {
+        @include adaptiveValue("font-size", 50, 30);
+    }
+
+    // .childrenbirthdays__content
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 150px;
+    }
+
+    // .childrenbirthdays__block
+
+    &__block {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    // .childrenbirthdays__block-main-text
+    
+    &__block-main-text{
+        @include adaptiveValue("font-size", 30, 25);
+    }
+
+    // .childrenbirthdays__block-text
+
+    &__block-text {
+        @include adaptiveValue("font-size", 20, 16);
+        font-weight: 400;
+        font-style: oblique;
+        line-height: 140%;
+    }
+
+    // .childrenbirthdays__block-img
+
+    &__block-img {
+    }
+
+    // .childrenbirthdays__block-content
+
+    &__block-content {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    // .childrenbirthdays__block-title
+
+    &__block-title {
+        @include adaptiveValue("font-size", 30, 25);
+    }
+
+    // .childrenbirthdays__second
+
+    &__second {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-end;
+        width: 35%;
+        position: relative;
+        @media (max-width:toEm($mobile)){
+            display: none; 
+       }
+    }
+
+    // .childrenbirthdays__second-content
+
+    &__second-content {
+        max-width: 520px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        background-color: var(--surface);
+        padding: 30px;
+        border-radius: 30px;
+        position: sticky;
+        top: 30px;
+        left: 0;
+
+    }
+
+    // .childrenbirthdays__second-content-title
+
+    &__second-content-title {
+    }
+
+    // .childrenbirthdays__second-content-nav
+
+    &__second-content-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    // .childrenbirthdays__second-content-block
+
+    &__second-content-block {
+        cursor: pointer;
+        font-style: oblique;
+        transition: all 0.2s ease-in-out;
+        &:hover{
+            color: #00000080;
+        }
+    }
+}
