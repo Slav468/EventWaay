@@ -2,7 +2,7 @@
     display: flex;
     align-items: center;
     transition: var(--transition-normal);
-    @include adaptiveValue("font-size", 16, 20);
+    font-size: 20px;
     &:hover {
         .custombutton__first {
             background-color: var(--background);
