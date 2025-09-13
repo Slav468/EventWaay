@@ -1,15 +1,14 @@
 .feedbackwork {
-
-    .feedbackwork__title-block{
+    .feedbackwork__title-block {
         display: flex;
         flex-direction: row;
         justify-content: space-between;
-        @media (max-width:toEm($tabletBig)){
-            flex-direction: column; 
+        @media (max-width: toEm($tabletBig)) {
+            flex-direction: column;
         }
     }
 
-    .feedbackwork__title-content{
+    .feedbackwork__title-content {
         background-color: var(--surface);
         border-radius: 30px;
         padding: 30px;
@@ -17,14 +16,14 @@
         max-width: 540px;
         transform: rotate(5deg);
         @include adaptiveValue("font-size", 35, 20);
-        @media (max-width:toEm($tabletBig)){
-            transform: rotate(0); 
+        @media (max-width: toEm($tabletBig)) {
+            transform: rotate(0);
         }
     }
 
-    .feedbackwork__title-text{
+    .feedbackwork__title-text {
         margin-bottom: 50px;
-        .subheading{
+        .subheading {
             @include adaptiveValue("padding-left", 135, 0);
         }
     }
@@ -46,17 +45,19 @@
     }
 
     .thread::before {
-        content: '';
+        content: "";
         position: absolute;
         top: 0;
         left: 0;
         width: 100%;
         height: 2px;
-        background: linear-gradient(to right,
-                rgba(0, 0, 0, 0) 0%,
-                rgba(0, 0, 0, 0.4) 5%,
-                rgba(0, 0, 0, 0.4) 95%,
-                rgba(0, 0, 0, 0) 100%);
+        background: linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0) 0%,
+            rgba(0, 0, 0, 0.4) 5%,
+            rgba(0, 0, 0, 0.4) 95%,
+            rgba(0, 0, 0, 0) 100%
+        );
     }
 
     /* Кривая нить с провисанием */
@@ -66,11 +67,11 @@
         left: 0;
         width: 100%;
         height: 120px;
-        z-index: 1;
+        z-index: -1;
     }
 
     .curved-thread::before {
-        content: '';
+        content: "";
         position: absolute;
         @include adaptiveValue("top", 0, 20);
         left: 0;
@@ -78,36 +79,17 @@
         height: 125px;
         background: url("@img/line-swiper.svg");
         background-size: 100% 100%;
-        
     }
 
-    /* Булавки на нитке */
-    .pin {
-        position: absolute;
-        width: 12px;
-        height: 12px;
-        top: -5px;
-        z-index: 2;
-        transform-origin: 50% 0%;
-
-        &::before {
-            content: '';
-            background: url("@img/clip.svg") no-repeat;
-            @include adaptiveValue("width", 60, 40);
-            @include adaptiveValue("height", 80, 60);
-            background-size: contain;
-        }
-    }
-
-    .swiper-slide-shadow{
-        background-color: rgba(78, 43, 16, 0.05);;
+    .swiper-slide-shadow {
+        background-color: rgba(78, 43, 16, 0.05);
     }
 
     /* Контейнер Swiper */
     .feedbackwork__swiper-block {
         width: 100%;
         padding: 90px 0 0;
-        @include adaptiveValue("padding-top", 90, 75);
+        @include adaptiveValue("padding-top", 110, 95);
     }
 
     /* Стилизация слайдов */
@@ -117,26 +99,30 @@
         background-size: cover;
         width: 320px;
         height: 390px;
-        overflow: hidden;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        transition: transform 0.3s ease, box-shadow 0.3s ease, z-index 0.3s ease;
+        transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease,
+            z-index 0.3s ease;
         position: relative;
         background: #fff;
         z-index: 2;
+        &::before {
+            content: "";
+            @include adaptiveValue("width", 60, 40);
+            @include adaptiveValue("height", 80, 60);
+            background-image: url("@img/clip.svg");
+            background-repeat: no-repeat;
+            background-size: contain;
+            position: absolute;
+            z-index: 3;
+            margin: 0 auto;
+            top: -50px;
+            right: 40%;
+        }
     }
 
     /* Ниточка от фото к нити */
-    .swiper-slide::after {
-        content: '';
-        position: absolute;
-        top: -95px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 2px;
-        height: 95px;
-        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent);
-        z-index: -1;
-    }
 
     .feedbackwork-slide:hover {
         transform: translateY(-5px) scale(1.03);
@@ -179,6 +165,7 @@
     }
 
     .feedbackwork__navigation {
+        position: relative;
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -186,10 +173,11 @@
         gap: 10px;
         background-color: var(--surface);
         border-radius: 30px;
-        width: 300px;
+        min-width: 300px;
+        width: fit-content;
         padding: 10px;
         margin: 30px auto 0;
-        @media (max-width:toEm($mobile)){
+        @media (max-width: toEm($mobile)) {
             width: 250px;
             padding: 0px;
         }
@@ -212,18 +200,13 @@
         .swiper-button-next:after {
             font-size: x-large !important;
             color: var(--primary) !important;
-            @media (max-width:toEm($mobile)){
+            @media (max-width: toEm($mobile)) {
                 font-size: 16px !important;
             }
         }
 
         .swiper-pagination {
-            position: static !important;
-            width: auto !important;
-            display: flex !important;
-            justify-content: center !important;
-            gap: 8px !important;
-
+            bottom: auto !important;
         }
 
         .swiper-pagination-bullet {
@@ -239,7 +222,5 @@
             border-radius: 3px !important;
             background: var(--background) !important;
         }
-
     }
-
 }

@@ -1,0 +1,145 @@
+.photosAndVideos {
+    // .photosAndVideos__container
+
+    &__container {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    // .photosAndVideos__block
+
+    &__block {
+    }
+
+    // .photosAndVideos__img
+
+    &__img {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 1200px;
+        gap: 20px;
+        margin: 0 auto;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            aspect-ratio: 385/274;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            mask-image: url("@img/mask/oblako.svg");
+            -webkit-mask-image: url("@img/mask/oblako.svg");
+            mask-size: contain;
+            -webkit-mask-size: contain;
+            mask-repeat: no-repeat;
+            -webkit-mask-repeat: no-repeat;
+            mask-position: center;
+            -webkit-mask-position: center;
+        }
+    }
+    .swiper-wrapper {
+        height: auto !important;
+    }
+    &__navigation {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background-color: var(--surface);
+        border-radius: 30px;
+        min-width: 300px;
+        width: fit-content;
+        padding: 0;
+        margin: 30px auto 0;
+        @media (max-width: toEm($mobile)) {
+            width: 250px;
+            padding: 0px;
+        }
+        /* Навигационные кнопки */
+        .swiper-button-prev,
+        .swiper-button-next {
+            position: static !important;
+            width: 40px !important;
+            height: 40px !important;
+            margin-top: 0 !important;
+            border-radius: 50% !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer;
+        }
+
+        .swiper-button-prev:after,
+        .swiper-button-next:after {
+            font-size: 16px !important;
+            font-weight: 800;
+            color: var(--primary) !important;
+            @media (max-width: toEm($mobile)) {
+                font-size: 16px !important;
+            }
+        }
+
+        .swiper-pagination {
+            position: static !important;
+            width: auto !important;
+            display: flex !important;
+            justify-content: center !important;
+            gap: 8px !important;
+        }
+
+        .swiper-pagination-bullet {
+            width: fit-content !important;
+            width: 10px !important;
+            height: 10px !important;
+            background: var(--background) !important;
+            opacity: 1 !important;
+        }
+
+        .swiper-pagination-bullet-active {
+            width: 20px !important;
+            border-radius: 3px !important;
+            background: var(--background) !important;
+        }
+    }
+
+    // .photosAndVideos__aside
+
+    &__aside {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        align-items: flex-start;
+        justify-content: space-between;
+    }
+
+    // .photosAndVideos__aside-title
+
+    &__aside-title {
+        @include adaptiveValue("font-size", 50, 30);
+        font-family: var(--axiforma);
+    }
+
+    // .photosAndVideos__aside-buttons
+
+    &__aside-buttons {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    // .photosAndVideos__aside-button
+
+    &__aside-button {
+        border-radius: 30px;
+        padding: 10px 20px;
+        background-color: var(--disabled);
+        color: var(--background);
+        font-family: var(--codec-Pro);
+        &.active{
+            background-color: var(--primary);
+        }
+    }
+}

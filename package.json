@@ -79,6 +79,7 @@
     "@img/sharp-win32-x64": "latest"
   },
   "dependencies": {
+    "matter-js": "^0.20.0",
     "Swiper": "npm:swiper@^11.2.10"
   }
 }
