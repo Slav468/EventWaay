@@ -4,10 +4,10 @@ import 'swiper/css/autoplay'; // Добавляем импорт для авто
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules'; // Добавляем Autoplay модуль
-
 import './examplesevents.scss';
 
-var swiper = new Swiper('.mySwiper', {
+
+var swiper = new Swiper('.mySwiperExamplesevents', {
   modules: [Navigation, Pagination, Autoplay], // Добавляем Autoplay в модули
   effect: 'coverflow',
   grabCursor: true,

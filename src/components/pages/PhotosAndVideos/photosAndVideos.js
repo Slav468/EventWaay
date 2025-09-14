@@ -1,0 +1,1 @@
+import './photosAndVideos.scss';
