@@ -33,7 +33,7 @@
     "fontmin": "latest",
     "gh-pages": "latest",
     "glob": "latest",
-    "gsap": "latest",
+    "gsap": "^3.13.0",
     "html2canvas": "latest",
     "image-size": "latest",
     "inputmask": "latest",
@@ -79,7 +79,9 @@
     "@img/sharp-win32-x64": "latest"
   },
   "dependencies": {
+    "@studio-freight/lenis": "^1.0.42",
     "matter-js": "^0.20.0",
+    "smooth-scroll": "^16.1.3",
     "Swiper": "npm:swiper@^11.2.10"
   }
 }

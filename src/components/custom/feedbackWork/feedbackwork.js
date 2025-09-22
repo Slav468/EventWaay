@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function() {
 				rotate: [0, 0, -10],
 			},
 		},
-		slidesPerView: 5,
+		slidesPerView: "auto",
         centeredSlides: true,
         spaceBetween: 30,
         initialSlide: 2,

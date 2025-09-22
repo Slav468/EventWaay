@@ -1,1 +1,1 @@
-import './CompanyContacts.scss';
+import './Cooperation.scss';
