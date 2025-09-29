@@ -4,7 +4,7 @@
   &__container {
     position: relative;
     background-color: var(--surface);
-    @include adaptiveValue('padding', 60, 20);
+    @include adaptiveValue("padding", 60, 20);
   }
 
   // .feedbackclients__title-block
@@ -18,7 +18,7 @@
   &__content {
     display: flex;
     flex-direction: row;
-    @include adaptiveValue('gap', 125, 30);
+    @include adaptiveValue("gap", 125, 30);
     @media (max-width: toEm($mobile)) {
       flex-direction: column;
     }
@@ -34,11 +34,16 @@
   }
 
   // .feedbackclients__content--second
+  &__content--second{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
   // .feedbackclients__baground--img
   &__baground--img {
-    @include adaptiveValue('width', 550, 100);
-    @include adaptiveValue('height', 550, 100);
+    @include adaptiveValue("width", 550, 100);
+    @include adaptiveValue("height", 550, 100);
     position: absolute;
     left: 0;
     bottom: 0;
@@ -49,5 +54,11 @@
       width: inherit;
       height: inherit;
     }
+  }
+
+  &__baground--frame {
+    @include adaptiveValue("width", 750, 335);
+    @include adaptiveValue("height", 955, 400);
+    border-radius: 30px;
   }
 }

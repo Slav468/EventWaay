@@ -1,7 +1,4 @@
-<link rel="stylesheet"
-    href="@components/custom/heroBlock/heroblock.scss">
-
-<section class="hero">
+<section class="hero" data-fls-heroblock>
     <img class="background-line" src="@img/line.svg" alt="Image">
     <div class="hero__container">
         <div class="hero__title-block">
@@ -29,8 +26,8 @@
         </div>
         <div class="hero__content-bottom">
             <div class="hero__block hero__block--pink">
-                <h3 class="bold">Поводы</h3>
-                <h3 class="italic">для праздников</h3>
+                <span class="bold hero__block--title-main">Поводы</span>
+                <span class="italic hero__block--title-second">для праздников</span>
                 <div class="hero__block-decoration">
                     <img src="@img/spinner.svg" alt="Image">
                 </div>
@@ -53,8 +50,8 @@
                     <img src="@img/rounds.svg" alt="Image">
                 </div>
                 <div class="hero__block--cream-text">
-                    <h3>Тематика</h3>
-                    <h3 class="italic">праздников</h3>
+                    <span class="hero__block--cream-text--main">Тематика</span>
+                    <span class="hero__block--cream-text--second">праздников</span>
                 </div>
                 <div class="hero__block-position">
                     <include
@@ -71,8 +68,8 @@
                     <div class="hero__block-icon">
                         <img src="@img/teardrop.svg" alt="Иконка">
                     </div>
-                    <h3 class="hero__block__top-text">Наши кейсы и
-                        отзывы</h3>
+                    <span class="hero__block__top-text">Наши кейсы и
+                        отзывы</span>
                     <div class="hero__block-position">
                         <include
                             src="@components/custom/customButtonmini/custombuttonmini.html"
@@ -83,8 +80,8 @@
                     </div>
                 </div>
                 <div class="hero__block-bottom">
-                    <h3 class="hero__block__bottom-text">Где проводим
-                    </h3>
+                    <span class="hero__block__bottom-text">Где проводим
+                    </span>
                     <include
                         src="@components/custom/customButtonmini/custombuttonmini.html"
                         locals='{

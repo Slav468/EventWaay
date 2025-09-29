@@ -1,4 +1,11 @@
 :root {
+
+	--font-family: "CodecPro", sans-serif;
+	--second-family: "Axiforma", sans-serif;
+	--third-family: "SF Pro", sans-serif;
+	--font3: "Open Sans", sans-serif;
+	--font4: "Montserrat", sans-serif;
+
 	--background: #F7F7F8;
 	--primary: #E73EAA;
 	--secondary: #FB9D27;

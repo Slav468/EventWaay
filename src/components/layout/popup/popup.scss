@@ -105,7 +105,7 @@ body::after {
 }
 
 .popup__text__content {
-	font-family: var(--second-family);
+	font-family: var(--axiforma);
 	font-weight: 700;
 	@include adaptiveValue("font-size", 30, 20);
 	line-height: 140%;

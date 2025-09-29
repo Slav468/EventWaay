@@ -11,20 +11,24 @@
   }
   &__title-block {
     position: relative;
-    @include adaptiveValue('margin-bottom', 70, 50);
+    @include adaptiveValue("margin-bottom", 70, 50);
     h1 {
-      line-height: 1.1;
-      margin: 0 0 0.5em 0;
-      @include adaptiveValue('font-size', 48, 24);
+      font-family: var(--axiforma);
+      font-weight: 700;
+      line-height: 130%;
+      @include adaptiveValue("font-size", 60, 24);
     }
 
     h2 {
       display: inline;
       position: relative;
-      font-size: clamp(18px, 3vw, 32px);
-      line-height: 1.2;
       margin: 0;
-      @include adaptiveValue('left', 135, 0);
+      font-family: var(--axiforma);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 130%;
+      @include adaptiveValue("font-size", 50, 30);
+      @include adaptiveValue("left", 135, 0);
     }
   }
   &__content {
@@ -51,7 +55,11 @@
       margin: 0;
       line-height: var(--line-height-loose);
       color: #4b4b4b;
-      font-size: var(--font-size-base);
+      font-family: var(--font-family);
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 140%;
+      color: var(--on-surface);
     }
   }
 
@@ -73,12 +81,18 @@
     align-items: center;
     gap: var(--spacing-sm);
     flex-shrink: 1;
-
+    p {
+      font-family: var(--font-family);
+      font-weight: 500;
+      @include adaptiveValue("font-size", 24, 20);
+      line-height: 130%;
+      color: var(--on-surface);
+    }
     &--img {
       transition: all 0.2s ease-in-out;
       height: auto;
       width: 100%;
-      @include adaptiveValue('max-width', 138, 110);
+      @include adaptiveValue("max-width", 138, 110);
       img {
         width: 100%;
         height: auto;
@@ -130,7 +144,7 @@
     }
 
     @media (max-width: toEm($mobile)) {
-      @include adaptiveValue('min-height', 488, 234);
+      @include adaptiveValue("min-height", 488, 234);
     }
 
     &--pink {
@@ -138,16 +152,20 @@
       color: white;
       flex: 1;
 
-      h3 {
-        font-size: var(--font-size-xl);
-        line-height: var(--line-height-normal);
-        margin: 0 0 0.5em 0;
+      .hero__block--title-main {
+        font-family: var(--second-family);
+        font-weight: 700;
+        font-size: 35px;
+        line-height: 140%;
+        color: var(--background);
       }
-
-      p {
-        font-size: var(--font-size-base);
-        line-height: var(--line-height-normal);
-        margin: 0;
+      .hero__block--title-second {
+        font-family: var(--second-family);
+        font-style: italic;
+        font-weight: 400;
+        font-size: 35px;
+        line-height: 140%;
+        color: var(--background);
       }
     }
 
@@ -170,22 +188,22 @@
         font-family: var(--axiforma);
         width: fit-content;
         margin: auto 0 0 0;
-        h3 {
+        display: flex;
+        flex-direction: column;
+        .hero__block--cream-text--main {
+          font-family: var(--second-family);
           font-weight: 700;
-          font-size: var(--font-size-xl);
-          line-height: var(--line-height-normal);
-          margin: 0 0 0.3em 0;
+          @include adaptiveValue("font-size", 35, 25);
+          line-height: 140%;
+          color: var(--on-surface);
         }
-        h3.italic {
+        .hero__block--cream-text--second {
+          font-family: var(--second-family);
+          font-style: italic;
           font-weight: 400;
-          font-size: var(--font-size-large);
-          line-height: var(--line-height-normal);
-          margin: 0;
-        }
-        p {
-          font-size: var(--font-size-base);
-          line-height: var(--line-height-normal);
-          margin: 0;
+          @include adaptiveValue("font-size", 35, 25);
+          line-height: 140%;
+          color: var(--on-surface);
         }
       }
     }
@@ -221,6 +239,10 @@
     border-radius: var(--radius-sm);
     overflow: hidden;
     margin-bottom: var(--spacing-md);
+    margin-top: 90px;
+    @media (max-width: toEm($tabletBig)) {
+      margin-top: 0;
+    }
 
     img {
       width: 100%;
@@ -259,12 +281,13 @@
     @media (max-width: toEm($mobile)) {
       max-height: none;
     }
-    h3 {
-      font-size: var(--font-size-large);
-      line-height: var(--line-height-normal);
-      margin: 0;
+    .hero__block__top-text {
+      font-family: var(--second-family);
+      font-weight: 700;
+      @include adaptiveValue("font-size", 35, 25);
+      line-height: 140%;
+      color: var(--background);
     }
-
     .hero__block-position {
       top: var(--spacing-2xl);
       bottom: auto;
@@ -282,16 +305,12 @@
     position: relative;
     height: 203px;
 
-    h3 {
-      font-size: var(--font-size-large);
-      line-height: var(--line-height-normal);
-      margin: 0 0 0.5em 0;
-    }
-
-    p {
-      font-size: var(--font-size-base);
-      line-height: var(--line-height-normal);
-      margin: 0;
+    .hero__block__bottom-text {
+      font-family: var(--second-family);
+      font-weight: 700;
+      @include adaptiveValue("font-size", 35, 25);
+      line-height: 140%;
+      color: var(--background);
     }
     &-decoration {
       position: absolute;
@@ -300,7 +319,7 @@
       width: 40%;
       height: auto;
       @media (max-width: toEm($tabletBig)) {
-        @include adaptiveValue('width', 220, 140);
+        @include adaptiveValue("width", 220, 140);
       }
       img {
         width: 100%;
@@ -318,7 +337,7 @@
     width: 15%;
     height: auto;
     @media (max-width: toEm($tabletBig)) {
-      @include adaptiveValue('width', 69, 47);
+      @include adaptiveValue("width", 69, 47);
     }
     img {
       width: 100%;
@@ -335,7 +354,7 @@
     width: 40%;
     height: auto;
     @media (max-width: toEm($tabletBig)) {
-      @include adaptiveValue('width', 220, 140);
+      @include adaptiveValue("width", 220, 140);
     }
     img {
       width: 100%;
