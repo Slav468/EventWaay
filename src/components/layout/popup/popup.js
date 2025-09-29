@@ -348,3 +348,73 @@ class Popup {
 // Запускаємо
 document.querySelector('[data-fls-popup]') ?
 	window.addEventListener('load', () => window.flsPopup = new Popup({})) : null
+
+
+window.addEventListener('DOMContentLoaded', () => {
+	let isExitPopupDidShow = false;
+	let inactivityTimer;
+	let showPopupTimer;
+
+	// Безопасная проверка sessionStorage
+	try {
+		isExitPopupDidShow = sessionStorage.getItem('isExitPopupDidShow') === 'true';
+	} catch (e) {
+		console.log('SessionStorage not available');
+	}
+
+	function startInactivityTracking() {
+		if (isExitPopupDidShow) return;
+
+		function resetTimer() {
+			clearTimeout(inactivityTimer);
+			inactivityTimer = setTimeout(showInactivityPopup, 30000);
+		}
+
+		function showInactivityPopup() {
+			if (isExitPopupDidShow || !window.flsPopup) return;
+
+			try {
+				window.flsPopup.open('popupWait');
+				sessionStorage.setItem('isExitPopupDidShow', 'true');
+			} catch (e) {
+				console.log('Storage or popup error');
+			}
+
+			isExitPopupDidShow = true;
+
+			const events = ['mousemove', 'keydown', 'scroll', 'click', 'touchstart'];
+			events.forEach((event) => {
+				document.removeEventListener(event, resetTimer);
+			});
+		}
+
+		const events = ['mousemove', 'keydown', 'scroll', 'click', 'touchstart'];
+		events.forEach((event) => {
+			// Убираем passive: true для совместимости
+			document.addEventListener(event, resetTimer, false);
+		});
+
+		resetTimer();
+	}
+
+	if (!isExitPopupDidShow) {
+		startInactivityTracking();
+	}
+
+	document.addEventListener('mousemove', function (e) {
+		if (e.clientY < 5 && !isExitPopupDidShow && window.flsPopup) {
+			try {
+				window.flsPopup.open('popupWait');
+				sessionStorage.setItem('isExitPopupDidShow', 'true');
+			} catch (e) {
+				console.log('Storage or popup error');
+			}
+
+			isExitPopupDidShow = true;
+
+			if (showPopupTimer) {
+				clearTimeout(showPopupTimer);
+			}
+		}
+	});
+});

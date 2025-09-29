@@ -63,3 +63,68 @@ body::after {
 	width: 100%;
 	aspect-ratio: 16 / 9;
 }
+
+.popup__close {
+	margin-right: 0;
+	position: relative;
+	left: calc(100% - 50px);
+	top: 0;
+	width: fit-content;
+	height: fit-content;
+	svg {
+		color: var(--background);
+		stroke: var(--background);
+	}
+}
+
+.popup__body {
+	display: inline-flex;
+	justify-content: center;
+	border-radius: 30px;
+	padding: 30px;
+	max-width: 700px;
+	max-height: 400px;
+	background-color: var(--surface);
+}
+
+.popup__blok-container {
+	position: relative;
+	background-color: var(--background);
+	border-radius: 30px;
+	padding: 30px;
+	margin-top: 70px;
+	max-width: 550px;
+	max-height: 274px;
+}
+
+.popup__text__img{
+	position: absolute;
+    left: -75px;
+    top: -75px;
+	@include adaptiveValue("max-width", 155, 130);
+}
+
+.popup__text__content {
+	font-family: var(--second-family);
+	font-weight: 700;
+	@include adaptiveValue("font-size", 30, 20);
+	line-height: 140%;
+	text-align: center;
+	.popup__text__main {
+		color: var(--secondary);
+	}
+	.popup__text {
+		color: var(--primary);
+		margin-bottom: 48px;
+	}
+	.popup__button{
+		width: 100%;
+		.custombutton{
+			width: 100%;
+			.custombutton__first{
+				width: 90%;
+			}
+	
+		}
+	}
+}
