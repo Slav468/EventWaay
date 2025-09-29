@@ -28,13 +28,27 @@
 
   &__content--first {
     max-width: 675px;
+    h3 {
+      font-family: var(--second-family);
+      font-weight: 700;
+      @include adaptiveValue("font-size", 50, 30);
+      line-height: 140%;
+      color: var(--on-surface);
+    }
+    p {
+      font-family: var(--font-family);
+      font-weight: 500;
+      @include adaptiveValue("font-size", 24, 20);
+      line-height: 130%;
+      color: #2a2a2a;
+    }
     .feedbackclients__content--main-text {
       margin-bottom: 15px;
     }
   }
 
   // .feedbackclients__content--second
-  &__content--second{
+  &__content--second {
     display: flex;
     align-items: center;
     justify-content: center;

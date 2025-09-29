@@ -1,5 +1,4 @@
 .formulacreation {
-
     // .formulacreation__container
 
     &__container {
@@ -13,29 +12,44 @@
         gap: 10px;
         justify-content: space-between;
         position: relative;
-        @media (max-width:toEm($tabletBig)){
-            flex-direction: column; 
+        @media (max-width: toEm($tabletBig)) {
+            flex-direction: column;
         }
     }
 
     // .formulacreation__title-block--container
 
     &__title-block--container {
+        h2 {
+            font-family: var(--second-family);
+            font-weight: 700;
+            @include adaptiveValue("font-size", 50, 30);
+            line-height: 140%;
+            color: var(--on-surface);
+        }
+        h2.subheading {
+            font-family: var(--second-family);
+            font-style: italic;
+            font-weight: 500;
+            @include adaptiveValue("font-size", 50, 30);
+            line-height: 130%;
+            color: var(--on-surface);
+        }
         @include adaptiveValue("margin-bottom", 70, 50);
-        .subheading{
+        .subheading {
             @include adaptiveValue("padding-left", 470, 0);
         }
     }
 
     //formulacreation__title--block
 
-    &__title--block{
+    &__title--block {
         position: absolute;
         top: 10px;
         right: 120px;
         margin-bottom: 10px;
-        @media (max-width:toEm($tabletBig)){
-              position: static;
+        @media (max-width: toEm($tabletBig)) {
+            position: static;
         }
     }
 
@@ -85,11 +99,8 @@
         color: var(--primary);
         @include adaptiveValue("margin-bottom", 50, 30);
         @include adaptiveValue("font-size", 30, 20);
-        span{
+        span {
             color: var(--secondary);
         }
     }
-
-
 }
-

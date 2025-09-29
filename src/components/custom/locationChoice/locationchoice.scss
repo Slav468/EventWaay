@@ -60,13 +60,13 @@
       flex-direction: column;
       @include adaptiveValue("gap", 30, 15);
 
-      @media (max-width:toEm($mobile)) {
+      @media (max-width: toEm($mobile)) {
         flex-direction: row;
         align-items: center;
       }
     }
 
-    @media (max-width:toEm($tabletBig)) {
+    @media (max-width: toEm($tabletBig)) {
       border-radius: 16px 16px 0 0;
       gap: 30px;
     }
@@ -117,7 +117,7 @@
       }
     }
 
-    @media (max-width:toEm($mobile)) {
+    @media (max-width: toEm($mobile)) {
       grid-template-columns: 30px 1fr;
     }
   }
@@ -133,7 +133,7 @@
     padding: 10px 18px;
     text-decoration: none;
     font-weight: 600;
-    transition: background .2s ease;
+    transition: background 0.2s ease;
 
     &:hover {
       background: #fff;
@@ -150,7 +150,7 @@
     flex: 1;
     max-height: 617px;
 
-    @media (max-width:toEm($tabletBig)) {
+    @media (max-width: toEm($tabletBig)) {
       border-radius: 0 0 16px 16px;
     }
   }
@@ -170,9 +170,9 @@
     padding: 20px 12px 12px;
     position: absolute;
     z-index: 1;
-    background-color: #E8DCFF99;
+    background-color: #e8dcff99;
 
-    @media (max-width:toEm($mobile)) {
+    @media (max-width: toEm($mobile)) {
       position: relative;
       background-color: var(--surface);
     }
@@ -212,9 +212,8 @@
       height: 6px;
       border-radius: 6px;
       background: var(--surface);
-      opacity: .6;
+      opacity: 0.6;
     }
-    
   }
 
   &__navigation {
@@ -238,12 +237,27 @@
     gap: 50px;
     justify-content: space-between;
 
-    @media (max-width:toEm($mobile)) {
+    @media (max-width: toEm($mobile)) {
       flex-direction: column;
     }
   }
 
   &__block {
+    h2 {
+      font-family: var(--second-family);
+      font-weight: 700;
+      @include adaptiveValue("font-size", 50, 30);
+      line-height: 140%;
+      color: var(--on-surface);
+    }
+    h2.subheading {
+      font-family: var(--second-family);
+      font-style: italic;
+      font-weight: 500;
+      @include adaptiveValue("font-size", 50, 30);
+      line-height: 130%;
+      color: var(--on-surface);
+    }
     .location-choice__second--text {
       @include adaptiveValue("padding-left", 135, 0);
     }
@@ -261,11 +275,11 @@
     color: var(--secondary);
     z-index: 2;
 
-    @media (max-width:toEm($tabletBig)) {
+    @media (max-width: toEm($tabletBig)) {
       max-width: 275px;
     }
 
-    @media (max-width:toEm($mobile)) {
+    @media (max-width: toEm($mobile)) {
       max-width: none;
       transform: rotate(0deg);
       text-align: left;
@@ -293,11 +307,10 @@
     margin-right: 0;
   }
 
-
   .custombutton {
     width: 70%;
 
-    @media (max-width:toEm($mobile)) {
+    @media (max-width: toEm($mobile)) {
       width: 100%;
     }
 
@@ -311,7 +324,6 @@
     }
 
     &:hover {
-
       .custombutton__first,
       .custombutton__second {
         background-color: var(--primary);
@@ -346,7 +358,6 @@
     display: flex !important;
     justify-content: center !important;
     gap: 8px !important;
-
   }
 
   .swiper-pagination-bullet {
@@ -356,7 +367,7 @@
     background: var(--background) !important;
     opacity: 1 !important;
 
-    @media (max-width:toEm($mobile)) {
+    @media (max-width: toEm($mobile)) {
       background-color: var(--surface) !important;
     }
   }
@@ -366,7 +377,7 @@
     border-radius: 3px !important;
     background: var(--background) !important;
 
-    @media (max-width:toEm($mobile)) {
+    @media (max-width: toEm($mobile)) {
       background-color: var(--surface) !important;
     }
   }
@@ -374,7 +385,6 @@
   .swiper-pagination-bullets.swiper-pagination-horizontal {
     width: auto !important;
   }
-
 
   .thumbs-slider {
     overflow-x: auto !important;
@@ -387,7 +397,6 @@
     display: none !important;
   }
 
-
   // locationchoice.scss
   .swiper-pagination-bullet-hidden {
     display: none !important;
@@ -399,7 +408,6 @@
 .location-choice__slide--primary {
   .custombutton {
     &:hover {
-
       .custombutton__first,
       .custombutton__second {
         background-color: var(--secondary);
@@ -412,7 +420,7 @@
 
 .location-choice__slide--secondary {
   .location-choice__grid--reverse {
-    @media (max-width:toEm($tabletBig)) {
+    @media (max-width: toEm($tabletBig)) {
       display: flex;
       flex-direction: column-reverse;
     }
@@ -421,7 +429,7 @@
   .location-choice__media {
     border-radius: 16px 0 0 16px;
 
-    @media (max-width:toEm($tabletBig)) {
+    @media (max-width: toEm($tabletBig)) {
       border-radius: 0px 0 16px 16px;
     }
   }
@@ -430,7 +438,7 @@
     background-color: var(--secondary);
     border-radius: 0 16px 16px 0;
 
-    @media (max-width:toEm($tabletBig)) {
+    @media (max-width: toEm($tabletBig)) {
       border-radius: 16px 16px 0px 0;
     }
   }
@@ -447,7 +455,6 @@
   margin-bottom: 82px;
 }
 
-
 .location-choice__thumbs img.active {
   border-color: #d4af37;
   /* Золотой цвет для активной миниатюры */
@@ -458,7 +465,7 @@
   background-color: var(--surface);
   border-radius: 30px;
 
-  @media (max-width:toEm($mobile)) {
+  @media (max-width: toEm($mobile)) {
     background-color: var(--background);
   }
 }

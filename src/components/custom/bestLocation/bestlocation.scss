@@ -17,9 +17,24 @@
   // .bestlocation__title-block
 
   &__title-block {
-    @include adaptiveValue('margin-bottom', 70, 50);
+    h2 {
+      font-family: var(--second-family);
+      font-weight: 700;
+      @include adaptiveValue("font-size", 50, 30);
+      line-height: 140%;
+      color: var(--on-surface);
+    }
+    h2.subheading {
+      font-family: var(--second-family);
+      font-style: italic;
+      font-weight: 500;
+      @include adaptiveValue("font-size", 50, 30);
+      line-height: 130%;
+      color: var(--on-surface);
+    }
+    @include adaptiveValue("margin-bottom", 70, 50);
     .subheading {
-      @include adaptiveValue('padding-left', 135, 0);
+      @include adaptiveValue("padding-left", 135, 0);
     }
   }
 
@@ -65,7 +80,7 @@
   // .bestlocation__content--block--img
 
   &__content--block--img {
-    @include adaptiveValue('max-width', 300, 222);
+    @include adaptiveValue("max-width", 300, 222);
   }
 
   // .bestlocation__content--block--bottom
@@ -84,12 +99,12 @@
     border-radius: 50%;
     background-color: var(--background);
     color: var(--primary);
-    @include adaptiveValue('min-width', 70, 40);
-    @include adaptiveValue('min-height', 70, 40);
+    @include adaptiveValue("min-width", 70, 40);
+    @include adaptiveValue("min-height", 70, 40);
     display: flex;
     align-items: center;
     justify-content: center;
-    @include adaptiveValue('font-size', 50, 30);
+    @include adaptiveValue("font-size", 50, 30);
     &::before {
       counter-increment: item;
       content: counter(item);
@@ -99,9 +114,12 @@
   // .bestlocation__content--block--bottom--text
 
   &__content--block--bottom--text {
+    font-weight: 700;
+    line-height: 140%;
+    color: var(--on-surface);
     font-family: var(--axiforma);
     font-weight: 700;
-    @include adaptiveValue('font-size', 30, 25);
+    @include adaptiveValue("font-size", 30, 20);
   }
 
   // .bestlocation__timer--content
@@ -129,9 +147,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    @include adaptiveValue('height', 300, 180);
-    @include adaptiveValue('width', 600, 300);
-    @include adaptiveValue('font-size', 100, 70);
+    @include adaptiveValue("height", 300, 180);
+    @include adaptiveValue("width", 600, 300);
+    @include adaptiveValue("font-size", 100, 70);
     color: var(--secondary);
   }
 
@@ -145,8 +163,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    @include adaptiveValue('width', 600, 300);
-    @include adaptiveValue('height', 300, 180);
+    @include adaptiveValue("width", 600, 300);
+    @include adaptiveValue("height", 300, 180);
     .custombutton {
       width: 100%;
       .custombutton__first {
@@ -158,7 +176,7 @@
   // .bestlocation__timer--block--text
 
   &__timer--block--text {
-    @include adaptiveValue('font-size', 35, 20);
+    @include adaptiveValue("font-size", 35, 20);
     color: var(--primary);
     margin-bottom: 30px;
   }

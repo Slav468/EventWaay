@@ -15,7 +15,7 @@ body::after {
 	opacity: 1;
 }
 
-[data-fls-menu-open] .header__container{
+[data-fls-menu-open] .header__container {
 	transition: background-color 0.8s ease 0s;
 	background-color: rgba(0, 0, 0, 0.5);
 }
@@ -24,8 +24,8 @@ body::after {
 	display: flex;
 	flex: 1 1 auto;
 	gap: 5px;
-	@media (max-width:toEm(1500)){
-		flex: none;  
+	@media (max-width: toEm(1500)) {
+		flex: none;
 	}
 	// .menu__icon
 	// .menu__body
@@ -34,7 +34,7 @@ body::after {
 		justify-content: space-between;
 		width: 100%;
 		gap: 5px;
-		.logo__block{
+		.logo__block {
 			display: none;
 		}
 		@media (max-width: toEm(1500)) {
@@ -44,7 +44,7 @@ body::after {
 			flex-direction: column;
 			gap: 10px;
 			position: fixed;
-			width:  40%;
+			width: 40%;
 			height: 100vh;
 			right: -100%;
 			top: 0;
@@ -52,7 +52,7 @@ body::after {
 			padding: 50px 20px 30px 20px;
 			transition: right 0.3s;
 			background-color: var(--background);
-			
+
 			&::before {
 				content: "";
 				position: fixed;
@@ -75,11 +75,11 @@ body::after {
 				margin: 0 auto 50px 0;
 			}
 		}
-		@media (max-width:toEm($tabletBig)){
-			width:  60%;
+		@media (max-width: toEm($tabletBig)) {
+			width: 60%;
 		}
-		@media (max-width:toEm($mobile)){
-			  width: 100%;
+		@media (max-width: toEm($mobile)) {
+			width: 100%;
 		}
 	}
 	// .menu__list
@@ -91,13 +91,13 @@ body::after {
 		}
 		display: flex;
 		flex: 1 1 auto;
-   		align-self: center;
-   		justify-content: center;
+		align-self: center;
+		justify-content: center;
 		align-items: center;
 		flex-direction: row;
 		gap: var(--spacing-md);
 		@media (max-width: toEm(1500)) {
-			flex-direction: column;	
+			flex-direction: column;
 		}
 	}
 	// .menu__item
@@ -109,7 +109,7 @@ body::after {
 		cursor: pointer;
 	}
 
-	&__arroy{
+	&__arroy {
 		display: flex;
 		width: 24px;
 		height: 24px;
@@ -118,6 +118,11 @@ body::after {
 	}
 	// .menu__link
 	&__link {
+		font-family: var(--font-family);
+		font-weight: 400;
+		font-size: 16px;
+		line-height: 140%;
+		color: var(--on-surface);
 		font-family: var(--codec-Pro);
 		@media (max-width: toEm($mobile)) {
 		}

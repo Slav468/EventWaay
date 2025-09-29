@@ -1,5 +1,4 @@
 .includedprice {
-
     // .includedprice__container
 
     &__container {
@@ -14,6 +13,10 @@
     // .includedprice__main--text
 
     &__main--text {
+        font-family: var(--second-family);
+        font-weight: 700;
+        line-height: 140%;
+        color: var(--on-surface);
         margin-bottom: 8px;
         @include adaptiveValue("font-size", 50, 30);
     }
@@ -21,6 +24,11 @@
     // .includedprice__second--text
 
     &__second--text {
+        font-family: var(--second-family);
+        font-style: italic;
+        font-weight: 500;
+        line-height: 130%;
+        color: var(--on-surface);
         @include adaptiveValue("font-size", 50, 30);
         @include adaptiveValue("padding-left", 135, 0);
     }
@@ -47,7 +55,6 @@
         @include adaptiveValue("gap", 222, 68);
     }
 
-
     // .includedprice__slider--block--item--container
 
     &__slider--block--item--container {
@@ -56,7 +63,7 @@
         justify-content: space-around;
         @include adaptiveValue("gap", 222, 68);
         & > :nth-child(n + 3) {
-            @media (max-width:toEm($mobile)){
+            @media (max-width: toEm($mobile)) {
                 display: none;
             }
         }
@@ -66,7 +73,6 @@
 
     &__slider--block--item--img {
         @include adaptiveValue("width", 162, 90);
-
     }
 
     // .includedprice__slider
@@ -74,7 +80,6 @@
         position: relative;
         z-index: -1;
         overflow: hidden;
-    
     }
 
     // .includedprice__slider--img
@@ -84,20 +89,19 @@
         height: 630px;
         width: 3944px;
         // animation: slide 30s linear infinite;
-        transition: all .2s ease-in-out;
-        @media (max-width:toEm($mobile)){
+        transition: all 0.2s ease-in-out;
+        @media (max-width: toEm($mobile)) {
             background: url("@img/sliderBlockMobile.png") repeat-x;
             height: 410px;
-            width: 2142px; 
+            width: 2142px;
         }
     }
     @keyframes slide {
         0% {
-          transform: translate3d(0, 0, 0);
-       }
-        100% {
-          transform: translate3d(-1920px, 0, 0); /* The image width */
+            transform: translate3d(0, 0, 0);
         }
-      }
+        100% {
+            transform: translate3d(-1920px, 0, 0); /* The image width */
+        }
+    }
 }
-

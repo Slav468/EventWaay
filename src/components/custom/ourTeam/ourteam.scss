@@ -1,5 +1,4 @@
 .ourteam {
-
     // .ourteam__container
 
     &__container {
@@ -8,8 +7,23 @@
     // .ourteam__title-block
 
     &__title-block {
+        h2 {
+            font-family: var(--second-family);
+            font-weight: 700;
+            @include adaptiveValue("font-size", 50, 30);
+            line-height: 140%;
+            color: var(--on-surface);
+        }
+        h2.subheading {
+            font-family: var(--second-family);
+            font-style: italic;
+            font-weight: 500;
+            @include adaptiveValue("font-size", 50, 30);
+            line-height: 130%;
+            color: var(--on-surface);
+        }
         @include adaptiveValue("margin-bottom", 70, 50);
-        .subheading{
+        .subheading {
             @include adaptiveValue("padding-left", 135, 0);
         }
     }
@@ -21,7 +35,6 @@
         flex-direction: row;
         gap: 20px;
         overflow-x: auto;
-        
     }
 
     // .ourteam__content--block
@@ -38,7 +51,7 @@
         background-color: var(--surface);
         padding: 30px;
         transition: all 0.2s ease-in-out;
-        &:hover{
+        &:hover {
             scale: 0.99;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
         }
@@ -79,9 +92,8 @@
     }
 }
 
-
- /* Контейнер для бесконечной прокрутки */
- .ourteam__content {
+/* Контейнер для бесконечной прокрутки */
+.ourteam__content {
     display: flex;
     overflow: hidden;
     position: relative;
@@ -117,11 +129,10 @@
     gap: 20px;
 }
 
-
 /* Градиенты по краям для визуального эффекта */
 .ourteam__content::before,
 .ourteam__content::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     height: 100%;
@@ -129,14 +140,13 @@
     z-index: 2;
     pointer-events: none;
 }
-    
 
 .ourteam__content::before {
     left: 0;
-    background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+    background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 .ourteam__content::after {
     right: 0;
-    background: linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+    background: linear-gradient(to left, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
 }
