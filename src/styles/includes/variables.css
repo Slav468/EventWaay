@@ -47,7 +47,7 @@
 	
 	/* Component sizes */
 	--button-size: 54px;
-	--button-icon-size: 34px;
+	--button-icon-size: clamp(30px, 5vw, 34px);
 	--logo-width: 139px;
 	--logo-height: 76px;
 	--header-height: 136px;

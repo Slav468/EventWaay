@@ -1,22 +1,27 @@
 <link rel="stylesheet" href="@components/layout/popup/popup.scss">
-<div data-fls-popup="popup" aria-hidden="true" class="popup">
+<div data-fls-popup="popup" aria-hidden="true" class="popupThank">
 	<div data-fls-popup-wrapper class="popup__wrapper">
 		<div data-fls-popup-body class="popup__body">
-			<button data-fls-popup-close type="button" class="popup__close"><svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.850056" d="M1.73333 1.48883L21.5469 21.0288" stroke="#979797" stroke-linecap="square" /><path opacity="0.850056" d="M21.2667 1.48883L1.45309 21.0288" stroke="#979797" stroke-linecap="square" /></svg></button>
-			<div data-fls-popup-content class="popup__text">
-				
+			<img class="popup__body--img" src="@img/background2.svg" decoding='async' loading='lazy' alt="Image">
+			<button data-fls-popup-close type="button" class="popup__close"><svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.850056" d="M1.73333 1.48883L21.5469 21.0288" stroke="#F7F7F8" stroke-linecap="square" stroke-width="2"/><path opacity="0.850056" d="M21.2667 1.48883L1.45309 21.0288" stroke="#F7F7F8" stroke-linecap="square" stroke-width="2"/></svg></button>
+			<div data-fls-popup-content class="popup__blok-container">
+				<div class="popup__text__content">
+					<div class="popup__text__main">Спасибо!</div>
+					<div class="popup__text">Мы свяжемся с вами в течении 15 минут. Если вы не хотите ждать — напишите нам в ответ на сообщение, которое вы уже получили, или позвоните по номеру <span>+7 929 123-12-12</span></div>
+				</div>
 			</div>
 		</div>
 	</div>
 </div>
 
-<div data-fls-popup="popupWait" aria-hidden="true" class="popup">
+<div data-fls-popup="popupWait" aria-hidden="true" class="popupWait">
 	<div data-fls-popup-wrapper class="popup__wrapper">
 		<div data-fls-popup-body class="popup__body">
-			<button data-fls-popup-close type="button" class="popup__close"><svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.850056" d="M1.73333 1.48883L21.5469 21.0288" stroke="#979797" stroke-linecap="square" /><path opacity="0.850056" d="M21.2667 1.48883L1.45309 21.0288" stroke="#979797" stroke-linecap="square" /></svg></button>
+			<img class="popup__body--img" src="@img/background2.svg" decoding='async' loading='lazy' alt="Image">
+			<button data-fls-popup-close type="button" class="popup__close"><svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.850056" d="M1.73333 1.48883L21.5469 21.0288" stroke="#F7F7F8" stroke-linecap="square" stroke-width="2"/><path opacity="0.850056" d="M21.2667 1.48883L1.45309 21.0288" stroke="#F7F7F8" stroke-linecap="square" stroke-width="2"/></svg></button>
 			<div data-fls-popup-content class="popup__blok-container">
+				<img class="popup__text__img" src="@img/people-mini/Image-1.png" decoding='async' loading='lazy' alt="Image">
 				<div class="popup__text__content">
-					<img class="popup__text__img" src="@img/people-mini/Image-1.png" alt="Image">
 					<div class="popup__text__main">Подождите!</div>
 					<div class="popup__text">Отправим вам презентацию с точными ценами в Telegram</div>
 					<div class="popup__button">

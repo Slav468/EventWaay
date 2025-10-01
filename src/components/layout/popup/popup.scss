@@ -64,44 +64,85 @@ body::after {
 	aspect-ratio: 16 / 9;
 }
 
+.popupThank {
+	.popup__text__main {
+		font-size: 60px;
+		line-height: 130%;
+		font-weight: 700;
+		text-align: center;
+		margin-bottom: 10px !important;
+	}
+	.popup__text {
+		font-size: 16px;
+		line-height: 140%;
+		font-weight: 400;
+		text-align: left;
+		margin-bottom: 0 !important;
+		span {
+			color: var(--secondary);
+			text-wrap: nowrap;
+		}
+	}
+	.popup__blok-container {
+		margin-bottom: 60px;
+		margin-top: 60px;
+	}
+}
+
 .popup__close {
 	margin-right: 0;
-	position: relative;
-	left: calc(100% - 50px);
-	top: 0;
+	position: absolute;
+	@include adaptiveValue("top", 30, 15);
+	@include adaptiveValue("right", 30, 15);
 	width: fit-content;
 	height: fit-content;
+	&:focus {
+		border: none !important;
+		outline: none !important;
+	}
 	svg {
 		color: var(--background);
 		stroke: var(--background);
+		&:focus {
+			border: none !important;
+			outline: none !important;
+		}
 	}
 }
 
 .popup__body {
-	display: inline-flex;
+	display: flex;
+	position: relative;
 	justify-content: center;
 	border-radius: 30px;
-	padding: 30px;
+	@include adaptiveValue("padding", 30, 15);
 	max-width: 700px;
-	max-height: 400px;
 	background-color: var(--surface);
+	&--img {
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: -1;
+		object-fit: cover;
+		overflow: hidden;
+		height: 100%;
+	}
 }
 
 .popup__blok-container {
 	position: relative;
 	background-color: var(--background);
 	border-radius: 30px;
-	padding: 30px;
+	@include adaptiveValue("padding", 30, 15);
 	margin-top: 70px;
 	max-width: 550px;
-	max-height: 274px;
 }
 
-.popup__text__img{
+.popup__text__img {
 	position: absolute;
-    left: -75px;
-    top: -75px;
-	@include adaptiveValue("max-width", 155, 130);
+	top: -75px;
+	@include adaptiveValue("left", -75, -30);
+	@include adaptiveValue("max-width", 130, 100);
 }
 
 .popup__text__content {
@@ -117,14 +158,13 @@ body::after {
 		color: var(--primary);
 		margin-bottom: 48px;
 	}
-	.popup__button{
+	.popup__button {
 		width: 100%;
-		.custombutton{
+		.custombutton {
 			width: 100%;
-			.custombutton__first{
+			.custombutton__first {
 				width: 90%;
 			}
-	
 		}
 	}
 }

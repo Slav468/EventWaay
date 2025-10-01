@@ -2,7 +2,7 @@
     display: flex;
     align-items: center;
     transition: var(--transition-normal);
-    font-size: 20px;
+    @include adaptiveValue("font-size", 20, 14);
     &:hover {
         .custombutton__first {
             background-color: var(--background);
@@ -22,6 +22,7 @@
         padding: var(--spacing-md) var(--spacing-2xl);
         border-radius: var(--radius-lg);
         line-height: var(--line-height-loose);
+        white-space: nowrap;
     }
     &__second {
         transition: var(--transition-normal);
