@@ -17,7 +17,7 @@ body::after {
 
 [data-fls-menu-open] .header__container {
 	transition: background-color 0.8s ease 0s;
-	background-color: rgba(0, 0, 0, 0.5);
+	background-color: rgba(0, 0, 0, 0.479);
 }
 
 .menu {
@@ -97,6 +97,7 @@ body::after {
 		flex-direction: row;
 		gap: var(--spacing-md);
 		@media (max-width: toEm(1500)) {
+			gap: 0;
 			flex-direction: column;
 		}
 	}
@@ -107,6 +108,9 @@ body::after {
 		justify-content: space-between;
 		gap: var(--spacing-xs);
 		cursor: pointer;
+		@media (max-width: toEm(1500)) {
+			gap: 0;
+		}
 	}
 
 	&__arroy {
@@ -124,7 +128,8 @@ body::after {
 		line-height: 140%;
 		color: var(--on-surface);
 		font-family: var(--codec-Pro);
-		@media (max-width: toEm($mobile)) {
+		@media (max-width: toEm(1500)) {
+			padding: toRem(10) toRem(15);
 		}
 	}
 }
@@ -174,5 +179,184 @@ body::after {
 				transform: rotate(45deg);
 			}
 		}
+	}
+}
+
+// Добавляем эти стили в конец вашего SCSS файла, не меняя существующие
+
+// Стили для dropdown меню
+.menu {
+	// .menu__item--dropdown
+	&__item--dropdown {
+		position: relative;
+
+		@media (min-width: toEm(1500)) {
+			&:hover {
+				.dropdown-menu {
+					opacity: 1;
+					visibility: visible;
+					transform: translateY(0);
+				}
+				.menu__arroy {
+					transform: rotate(180deg);
+				}
+			}
+		}
+	}
+
+	// .menu__arroy
+	&__arroy {
+		transition: transform 0.3s ease;
+
+		[data-fls-menu-open] & {
+			// На мобильных стрелка всегда видна
+			display: flex !important;
+		}
+	}
+}
+
+// Dropdown Menu
+.dropdown-menu {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	background: var(--surface);
+	min-width: toRem(250);
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+	border-radius: toRem(30);
+	padding: toRem(10) 0;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(toRem(-10));
+	transition: all 0.3s ease;
+	z-index: 10;
+	overflow: hidden;
+
+	// Адаптивность для мобильных
+	@media (max-width: toEm(1500)) {
+		position: static;
+		box-shadow: none;
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		max-height: 0;
+		overflow: hidden;
+		transition: max-height 0.3s ease;
+		background: transparent;
+		margin-top: toRem(5);
+		border-radius: 0;
+		padding: 0;
+		min-width: auto;
+
+		&.show {
+			max-height: toRem(300);
+			padding: toRem(10) 0;
+		}
+	}
+}
+
+// Dropdown Menu Links
+.dropdown-menu__link {
+	display: block;
+	padding: toRem(8) toRem(20);
+	text-decoration: none;
+	font-family: var(--font-family);
+	font-weight: 400;
+	font-size: toRem(16);
+	line-height: 140%;
+	color: var(--on-surface);
+	transition: all 0.3s ease;
+
+	&:hover {
+		background-color: rgba(0, 0, 0, 0.05);
+		color: var(--primary);
+	}
+
+	@media (max-width: toEm(1500)) {
+		padding: toRem(10) toRem(15);
+		font-size: toRem(16);
+
+		&:hover {
+			background-color: rgba(0, 0, 0, 0.02);
+		}
+	}
+}
+
+// Модификации для открытого состояния
+.menu__item--dropdown.active {
+	.dropdown-menu {
+		width: 100%;
+		background-color: var(--surface);
+		border-radius: 30px;
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+
+		@media (max-width: toEm(1500)) {
+			&.show {
+				max-height: toRem(300);
+				padding: toRem(10) 0;
+			}
+		}
+	}
+
+	.menu__arroy {
+		transform: rotate(180deg);
+	}
+}
+
+// Адаптация для мобильного меню
+@media (max-width: toEm(1500)) {
+	.menu {
+		&__body {
+			.menu__item--dropdown {
+				flex-direction: column;
+				align-items: flex-start;
+				width: 100%;
+			}
+
+			.menu__arroy {
+				position: absolute;
+				right: 0;
+				top: toRem(10);
+			}
+		}
+
+		&__list {
+			.menu__item--dropdown {
+				.menu__link {
+					width: 100%;
+					padding: toRem(10) toRem(15);
+				}
+			}
+		}
+	}
+}
+
+// Улучшения для темной темы (если используется)
+[data-theme="dark"] {
+	.dropdown-menu {
+		background: var(--surface);
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+	}
+
+	.dropdown-menu__link {
+		color: var(--on-surface);
+
+		&:hover {
+			background-color: rgba(255, 255, 255, 0.05);
+			color: var(--primary);
+		}
+	}
+}
+
+// Анимация стрелки
+.menu__arroy {
+	img {
+		transition: transform 0.3s ease;
+	}
+
+	&.active img {
+		transform: rotate(180deg);
 	}
 }
