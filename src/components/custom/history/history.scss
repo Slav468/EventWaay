@@ -4,6 +4,10 @@
   @include adaptiveValue('gap', 70, 25);
   // .history__container
 
+  picture{
+    display: contents
+  }
+
   &__container {
     width: 100%;
   }
