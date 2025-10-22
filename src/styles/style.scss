@@ -161,7 +161,7 @@ h4 {
 }
 
 .text-p1-24 {
-  @include adaptiveValue('font-size', 24, 20);
+  @include adaptiveValue('font-size', 24, 19);
   font-style: oblique;
   font-weight: 500;
 }

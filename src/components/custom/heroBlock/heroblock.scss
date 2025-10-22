@@ -155,7 +155,7 @@
       .hero__block--title-main {
         font-family: var(--second-family);
         font-weight: 700;
-        font-size: 35px;
+        @include adaptiveValue("font-size", 35, 25);
         line-height: 140%;
         color: var(--background);
       }
@@ -163,7 +163,7 @@
         font-family: var(--second-family);
         font-style: italic;
         font-weight: 400;
-        font-size: 35px;
+        @include adaptiveValue("font-size", 35, 25);
         line-height: 140%;
         color: var(--background);
       }
