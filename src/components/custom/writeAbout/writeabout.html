@@ -1,9 +1,9 @@
 <section class="writeabout" data-fls-writeabout>
     <div class="writeabout__container">
-        <div class="writeabout__title-block">
-            <h2>[[title]]</h2>
-            <h2 class="subheading">[[text]]</h2>
-        </div>
+        <include src="@components/custom/title/title.html" locals='{
+            "first":"[[title]]",
+            "second":"[[text]]"
+        }'></include>
         <div class="writeabout__content">
             <div class="writeabout__content--block primary">
                 <h4 class="writeabout__content--block-text">Детский

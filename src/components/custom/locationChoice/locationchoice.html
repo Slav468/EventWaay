@@ -1,12 +1,10 @@
 <section class="location-choice" data-fls-locationchoice>
     <div class="location-choice__container">
         <div class="location-choice__content--title">
-            <div class="location-choice__block">
-                <h2 class="location-choice__main--text">Какое место
-                    станет</h2>
-                <h2 class="location-choice__second--text subheading">
-                    декорацией вашей истории?</h2>
-            </div>
+            <include src="@components/custom/title/title.html" locals='{
+                "first":"Какое место станет",
+                "second":"декорацией вашей истории?"
+            }'></include>
             <div class="location-choice__second--block">
                 <p
                     class="location-choice__second--block-text text-p1-24">

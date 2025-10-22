@@ -1,11 +1,10 @@
 <section class="trusted" data-fls-trustedsection>
     <div class="trasted__container">
         <div class="trusted__content--title">
-            <div class="trusted__block">
-                <h2 class="trusted__main--text">[[title]]</h2>
-                <h2 class="trusted__second--text subheading">[[text]]
-                </h2>
-            </div>
+            <include src="@components/custom/title/title.html" locals='{
+                "first":"[[title]]",
+                "second":"[[text]]"
+            }'></include>
             <div class="trusted__second--block">
                 <div class="trusted__second--block-img">
                     <img src="@img/icons/face.svg" alt="face">

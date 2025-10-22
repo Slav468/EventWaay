@@ -234,7 +234,6 @@
   &__content--title {
     display: flex;
     flex-direction: row;
-    gap: 50px;
     justify-content: space-between;
 
     @media (max-width: toEm($mobile)) {
@@ -266,6 +265,7 @@
   &__second--block {
     position: relative;
     max-width: 500px;
+    height: fit-content;
     display: flex;
     text-align: center;
     border-radius: 30px;

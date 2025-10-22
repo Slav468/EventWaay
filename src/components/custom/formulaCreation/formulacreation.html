@@ -1,10 +1,10 @@
 <section class="formulacreation" data-fls-formulacreation>
     <div class="formulacreation__container">
         <div class="formulacreation__title-block">
-            <div class="formulacreation__title-block--container">
-                <h2>[[title]]</h2>
-                <h2 class="subheading">[[text]]</h2>
-            </div>
+            <include src="@components/custom/title/title.html" locals='{
+                "first":"[[title]]",
+                "second":"[[text]]"
+            }'></include>
             <div class="formulacreation__title--block">
                 <div class="formulacreation__title-img text-p1-24">
                     Вы хотите, чтобы праздник запомнился. 

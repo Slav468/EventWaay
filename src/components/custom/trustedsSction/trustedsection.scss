@@ -6,7 +6,6 @@
         flex-direction: row;
         justify-content: space-between;
         gap: 10px;
-        margin-bottom: 70px;
         @media (max-width: toEm($mobile)) {
             flex-direction: column;
             margin-bottom: 30px;

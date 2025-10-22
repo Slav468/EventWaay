@@ -5,33 +5,6 @@
     &__container {
         display: flex;
         flex-direction: column;
-        @include adaptiveValue("gap", 140, 100);
-    }
-
-    // .holidaysorganize__block
-
-    &__block {
-        h2 {
-            font-family: var(--second-family);
-            font-weight: 700;
-            @include adaptiveValue("font-size", 50, 30);
-            line-height: 140%;
-            color: var(--on-surface);
-        }
-        h2.subheading {
-            font-family: var(--second-family);
-            font-style: italic;
-            font-weight: 500;
-            @include adaptiveValue("font-size", 50, 30);
-            line-height: 130%;
-            color: var(--on-surface);
-        }
-        .holidaysorganize__main--text {
-            margin-bottom: 10px;
-        }
-        .holidaysorganize__second--text{
-            @include adaptiveValue("padding-left", 135, 0);
-        }
     }
 
     // .holidaysorganize__main

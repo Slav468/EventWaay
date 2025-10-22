@@ -3,10 +3,10 @@
         <img class="planningCelebrate__background--img" src="@img/background2.svg" alt="Image">
     </div>
     <div class="planningCelebrate__container">
-        <div class="planningCelebrate__title-text">
-            <h2>Когда планируете </h2>
-            <h2 class="subheading">отпраздновать?</h2>
-        </div>
+        <include src="@components/custom/title/title.html" locals='{
+            "first":"Когда планируете",
+            "second":"отпраздновать?"
+        }'></include>
         <div class="planningCelebrate__content">
             <div class="planningCelebrate__block">
                 <div class="planningCelebrate__block--main">

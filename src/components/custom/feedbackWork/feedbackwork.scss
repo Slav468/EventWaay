@@ -22,31 +22,10 @@
         }
     }
 
-    .feedbackwork__title-text {
-        h2 {
-            font-family: var(--second-family);
-            font-weight: 700;
-            @include adaptiveValue("font-size", 50, 30);
-            line-height: 140%;
-            color: var(--on-surface);
-        }
-        h2.subheading {
-            font-family: var(--second-family);
-            font-style: italic;
-            font-weight: 500;
-            @include adaptiveValue("font-size", 50, 30);
-            line-height: 130%;
-            color: var(--on-surface);
-        }
-        margin-bottom: 50px;
-        .subheading {
-            @include adaptiveValue("padding-left", 135, 0);
-        }
-    }
+    
     /* Контейнер для нитки и фотографий */
     .gallery-with-thread {
         position: relative;
-        margin: 60px 0;
         padding-top: 40px;
     }
 

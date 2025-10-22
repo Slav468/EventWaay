@@ -1,11 +1,10 @@
 <section class="holidayHowMuch" data-fls-holidayhowmuch>
     <div class="holidayHowMuch__container">
         <div class="holidayHowMuch__title-text">
-            <div class="holidayHowMuch__title-text-block">
-                <h2>Что будет входить в ваш праздник</h2>
-                <h2 class="subheading">и сколько это стоит</h2>
-            </div>
-
+            <include src="@components/custom/title/title.html" locals='{
+                "first":"Что будет входить в ваш праздник",
+                "second":"и сколько это стоит"
+            }'></include>
             <div class="holidayHowMuch__title-content">
                 <div
                     class="holidayHowMuch__title-content--block surface">

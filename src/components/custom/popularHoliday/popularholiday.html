@@ -1,10 +1,9 @@
 <section class="popularholiday" data-fls-popularholiday>
     <div class="popularholiday__container">
-        <div class="popularholiday__title-block">
-            <h2>[[title]]</h2>
-            <h2 class="subheading">[[text]]</h2>
-        </div>
-
+        <include src="@components/custom/title/title.html" locals='{
+            "first":"[[title]]",
+            "second":"[[text]]"
+        }'></include>
         <div class="popularholiday__content">
             <div class="popularholiday__content--first">
                 <h3 class="popularholiday__content--title bold">

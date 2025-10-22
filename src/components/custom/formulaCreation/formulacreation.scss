@@ -17,30 +17,6 @@
         }
     }
 
-    // .formulacreation__title-block--container
-
-    &__title-block--container {
-        h2 {
-            font-family: var(--second-family);
-            font-weight: 700;
-            @include adaptiveValue("font-size", 50, 30);
-            line-height: 140%;
-            color: var(--on-surface);
-        }
-        h2.subheading {
-            font-family: var(--second-family);
-            font-style: italic;
-            font-weight: 500;
-            @include adaptiveValue("font-size", 50, 30);
-            line-height: 130%;
-            color: var(--on-surface);
-        }
-        @include adaptiveValue("margin-bottom", 70, 50);
-        .subheading {
-            @include adaptiveValue("padding-left", 470, 0);
-        }
-    }
-
     //formulacreation__title--block
 
     &__title--block {
@@ -86,11 +62,6 @@
         width: 100%;
         height: 700px;
         @include adaptiveValue("height", 600, 500);
-    }
-
-    // .formulacreation__content--title
-
-    &__content--title {
     }
 
     // .formulacreation__content--title--text

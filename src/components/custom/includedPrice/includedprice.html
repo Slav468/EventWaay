@@ -1,11 +1,10 @@
 <section class="includedprice" data-fls-includedprice>
 
     <div class="includedprice__container">
-        <div class="includedprice__block">
-            <h2 class="includedprice__main--text">[[title]]</h2>
-            <h2 class="includedprice__second--text subheading">
-                [[text]]</h2>
-        </div>
+        <include src="@components/custom/title/title.html" locals='{
+            "first":"[[title]]",
+            "second":"[[text]]"
+        }'></include>
         <div class="includedprice__slider--container">
             <div class="includedprice__slider--block">
                 <div
