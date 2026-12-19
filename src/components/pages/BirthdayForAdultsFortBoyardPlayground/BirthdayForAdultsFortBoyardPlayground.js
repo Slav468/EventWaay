@@ -1,0 +1,1 @@
+import './BirthdayForAdultsFortBoyardPlayground.scss';

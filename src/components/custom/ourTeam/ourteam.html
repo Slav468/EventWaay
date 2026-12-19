@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="@components/custom/ourTeam/ourteam.scss">
+
+<section class="ourteam">
+    <div class="ourteam__container">
+        <include src="@components/custom/title/title.html" locals='{
+            "first":"Наша команда,",
+            "second":"за которую не стыдно"
+        }'></include>
+        <div class="ourteam__content">
+            <div class="ourteam__content-inner">
+                <!-- Первый набор блоков -->
+                <include src="@components/custom/ourTeam/team-block.html" locals='{
+                    "member1":{"name":"Геннадий Миронов","image":"ourteam1.png","description":"Видит праздник до того, как вы объяснили, чего хотите. Может из офиса сделать замок, из дождя — часть сценария, из стресса — крутую эмоцию","experience":"10 лет","position":"Арт-директор"},
+                    "member2":{"name":"Мария Лидр","image":"ourteam2.png","description":"Говорит — и все слушают. Шутка — в точку. Пауза — к месту. С ним праздник течёт, как хороший сериал: вовлекает и не отпускает.","experience":"5 лет","position":"Ведущий"},
+                    "member3":{"name":"Анастасия Пак","image":"ourteam3.png","description":"Замечен в трёх вещах: знает, слышит, делает. Пока кто‑то ещё ищет реквизит, у него он уже в руке. Сценарий держит лучше, чем ведущий.","experience":"2 года","position":"Помощник ведущего"},
+                    "member4":{"name":"Костя Обрамов","image":"ourteam4.png","description":"Входит в образ за секунду — и вытаскивает даже самых серьёзных. Сегодня — злодей из шоу, завтра — безумный повар. ","experience":"7 лет","position":"Актер"}
+                }'></include>
+
+                <!-- Дубликат блоков для бесшовной анимации -->
+                <include src="@components/custom/ourTeam/team-block.html" locals='{
+                    "member1":{"name":"Геннадий Миронов","image":"ourteam1.png","description":"Видит праздник до того, как вы объяснили, чего хотите. Может из офиса сделать замок, из дождя — часть сценария, из стресса — крутую эмоцию","experience":"10 лет","position":"Арт-директор"},
+                    "member2":{"name":"Мария Лидр","image":"ourteam2.png","description":"Говорит — и все слушают. Шутка — в точку. Пауза — к месту. С ним праздник течёт, как хороший сериал: вовлекает и не отпускает.","experience":"5 лет","position":"Ведущий"},
+                    "member3":{"name":"Анастасия Пак","image":"ourteam3.png","description":"Замечен в трёх вещах: знает, слышит, делает. Пока кто‑то ещё ищет реквизит, у него он уже в руке. Сценарий держит лучше, чем ведущий.","experience":"2 года","position":"Помощник ведущего"},
+                    "member4":{"name":"Костя Обрамов","image":"ourteam4.png","description":"Входит в образ за секунду — и вытаскивает даже самых серьёзных. Сегодня — злодей из шоу, завтра — безумный повар. ","experience":"7 лет","position":"Актер"}
+                }'></include>
+            </div>
+        </div>
+    </div>
+</section>

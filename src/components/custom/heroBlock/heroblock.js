@@ -1,0 +1,1 @@
+import "./heroblock.scss"

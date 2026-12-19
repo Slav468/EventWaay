@@ -1,0 +1,18 @@
+.header {
+	background-color: var(--background);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	box-shadow: var(--shadow-sm);
+	z-index: 2;
+	// .header__container
+	&__container {
+		width: 100%;
+		height: var(--header-height);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		background-color: var(--background);
+		gap: 5px;
+		
+	}
+}

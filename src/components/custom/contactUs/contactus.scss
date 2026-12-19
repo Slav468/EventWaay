@@ -1,0 +1,72 @@
+.contactus__block {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    @include adaptiveValue("gap", 100, 50);
+    @media (max-width: toEm($tabletBig)) {
+        flex-direction: column;
+        align-items: center;
+    }
+    @media (max-width: toEm($mobile)) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.contactus__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    @include adaptiveValue("gap", 50, 25);
+}
+.contactus__content--tel,
+.contactus__content--messanger,
+.contactus__content--email {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    a {
+        color: var(--primary);
+        @include adaptiveValue("font-size", 35, 25);
+        font-family: var(--axiforma);
+    }
+}
+.contactus__content--messanger--title,
+.contactus__content--email--text,
+.contactus__content--tel--text {
+    @include adaptiveValue("font-size", 16, 13);
+    color: var(--secondary);
+}
+.contactus__content--messanger--links {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+}
+
+.contactus__map--block {
+    width: 100%;
+}
+.contactus__map--text {
+    @include adaptiveValue("font-size", 50, 35);
+    font-weight: 700;
+    font-style: oblique;
+    margin-bottom: 30px;
+    font-family: var(--axiforma);
+    text-align: end;
+    @media (max-width:toEm($mobile)){
+          text-align: start;  
+    }
+}
+.contactus__map {
+    border-radius: 16px;
+    width: 100%;
+    aspect-ratio: 1060/400;
+    iframe {
+        border-radius: 16px;
+        width: 100%;
+        height: 100%;
+    }
+    @media (max-width:toEm($mobile)){
+             aspect-ratio: 335/500; 
+    }
+}

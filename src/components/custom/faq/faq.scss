@@ -1,0 +1,152 @@
+.faq {
+        .faq-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+        gap: 20px;
+    }
+
+    .faq-item {
+        @include adaptiveValue("height", 400, 335);
+        perspective: 1000px;
+        cursor: pointer;
+        min-width: 300px;
+    }
+
+    .faq-item-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.6s;
+        transform-style: preserve-3d;
+    }
+
+    .faq-item.flipped .faq-item-inner {
+        transform: rotateY(180deg);
+    }
+
+    .faq-front,
+    .faq-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        border-radius: 30px;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .faq-front {
+        background-color: var(--primary);
+        color: var(--background);
+    }
+
+    .faq-back {
+        background-color: var(--secondary);
+        color: var(--background);
+        transform: rotateY(180deg);
+        overflow-y: auto;
+    }
+
+    .faq-item-surface .faq-front {
+        background-color: var(--surface);
+        color: var(--secondary);
+    }
+
+    .faq-number {
+        position: absolute;
+        top: 30px;
+        left: 30px;
+        @include adaptiveValue("font-size", 35, 25);
+        color: var(--background);
+    }
+
+    .faq-question {
+        @include adaptiveValue("font-size", 35, 25);
+        font-family: var(--axiforma);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .faq-answer {
+        @include adaptiveValue("font-size", 20, 16);
+        font-family: var(--codec-Pro);
+        line-height: 140%;
+    }
+
+    .faq-button {
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s;
+        img {
+            width: 44px;
+            height: 44px;
+        }
+    }
+
+    .faq-item.flipped .faq-button {
+        transform: rotate(180deg);
+    }
+
+    .faq-item-button {
+        display: flex;
+        justify-content: center;
+        margin-top: 30px;
+    }
+
+    /* Мобильная версия - горизонтальная прокрутка */
+    @media (max-width: toEm($tablet)) {
+        .faq-container {
+            display: flex;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            padding: 10px 0 20px 0;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            /* Убираем обертку для кнопки из flex-контейнера */
+            flex-wrap: nowrap;
+        }
+
+        .faq-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .faq-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .faq-container::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        .faq-item {
+            flex: 0 0 auto;
+            scroll-snap-align: start;
+        }
+        /* Создаем отдельный контейнер для кнопки под карточками */
+    }
+    .mobile-button-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 30px;
+        width: 100%;
+    }
+}

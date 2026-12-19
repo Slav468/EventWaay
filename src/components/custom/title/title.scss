@@ -1,0 +1,22 @@
+.main__title-block{
+    @include adaptiveValue("margin-bottom", 70, 50);
+}
+
+.main__title {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--second-family);
+    font-weight: 700;
+    line-height: 140%;
+    color: var(--on-surface);
+    @include adaptiveValue("font-size", 50, 29);
+}
+
+.main__title--second {
+    font-family: var(--second-family);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 130%;
+    color: var(--on-surface);
+    @include adaptiveValue("padding-left", 135, 0);
+}

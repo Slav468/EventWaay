@@ -1,0 +1,191 @@
+.holidayHowMuch {
+    // .holidayHowMuch__container
+
+    &__container {
+    }
+
+    // .holidayHowMuch__title-text
+
+    &__title-text {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+
+        @include adaptiveValue("padding-bottom", 70, 50);
+        .subheading {
+            @include adaptiveValue("padding-left", 400, 0);
+        }
+        @media (max-width: toEm($tablet)) {
+            flex-direction: column;
+        }
+        .main__title-block{
+            margin-bottom: 0; 
+        }
+    }
+
+    // .holidayHowMuch__title-content
+
+    &__title-content {
+        position: relative;
+        right: 100px;
+        top: 60px;
+        min-width: 300px;
+        max-width: 300px;
+        display: inline-flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        transform: rotate(10deg);
+        @media (max-width: toEm($tablet)) {
+            right: 0;
+            transform: rotate(0);
+            margin: 0 auto;
+        }
+    }
+
+    // .holidayHowMuch__title-content--block
+
+    &__title-content--block {
+        padding: 23px;
+        border-radius: 30px;
+    }
+
+    // .holidayHowMuch__content
+
+    &__content {
+        display: flex;
+        flex-direction: row;
+        gap: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    // .holidayHowMuch__surface
+
+    &__surface {
+        background-color: var(--surface);
+        .holidayHowMuch__content--block-title {
+            color: var(--primary);
+        }
+    }
+
+    // .holidayHowMuch__surface
+
+    &__primary {
+        background-color: var(--primary);
+        .holidayHowMuch__content--block-title {
+            color: var(--background);
+        }
+        .holidayHowMuch__content--li {
+            color: var(--background);
+        }
+    }
+
+    // .holidayHowMuch__content--block
+
+    &__content--block {
+        @include adaptiveValue("max-width", 500, 335);
+        display: flex;
+        flex-direction: column;
+        padding: 50px 30px;
+        border-radius: 30px;
+    }
+
+    // .holidayHowMuch__content--block-title
+
+    &__content--block-title {
+        text-align: center;
+        font-family: var(--axiforma);
+        @include adaptiveValue("font-size", 50, 30);
+        @include adaptiveValue("margin-bottom", 50, 30);
+    }
+
+    // .holidayHowMuch__content--main
+
+    &__content--main {
+    }
+
+    // .holidayHowMuch__content--ul
+
+    &__content--ul {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    // .holidayHowMuch__content--li
+
+    &__content--li {
+        font-family: var(--codec-Pro);
+        @include adaptiveValue("font-size", 20, 16);
+        display: flex;
+        align-items: center;
+        &::before {
+            content: "✓"; // Галочка
+            color: var(--primary); // Розовый цвет
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--background);
+            width: 35px;
+            height: 35px;
+            min-width: 35px;
+            min-height: 35px;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: 800;
+            font-size: 16px;
+            font-weight: 900;
+        }
+    }
+
+    // .holidayHowMuch__content--main--button
+
+    &__content--main--button {
+        position: relative;
+        .hand {
+            position: absolute;
+            right: 0;
+            top: 33%;
+        }
+        .custombutton {
+            width: 100%;
+            &__first {
+                width: 90%;
+            }
+            &__first,
+            &__second {
+                background-color: var(--background);
+            }
+            &:hover {
+                .custombutton__first,
+                .custombutton__second {
+                    background-color: var(--primary);
+                }
+            }
+        }
+    }
+
+    .unavailable {
+        color: var(--secondary);
+        &::before {
+            content: "✕"; // Галочка
+            color: var(--surface); // Розовый цвет
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--background);
+            width: 35px;
+            height: 35px;
+            min-width: 35px;
+            min-height: 35px;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-size: 16px;
+            font-weight: 900;
+        }
+    }
+}

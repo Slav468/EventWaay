@@ -1,0 +1,52 @@
+.custombuttonmini.pink{
+    background-color: var(--primary);
+    fill: var(--background);
+    &:hover {
+        fill: var(--color-defult);
+        background-color: var(--background);
+    }
+}
+
+.custombuttonmini.cream{
+    background-color: var(--surface);
+    &:hover {
+        background-color: var(--background);
+    }
+    &:active {
+        background-color: var(--surface);
+    }
+}
+
+.custombuttonmini.white{
+    background-color: var(--background);
+    &:hover {
+        background-color: var(--surface);
+    }
+    &:active {
+        background-color: var(--background);
+    }
+    &:disabled {
+        background-color: var(--disabled);
+    }
+}
+
+.custombuttonmini {
+    display: flex;
+    align-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--surface);
+    border-radius: 50%;
+    width: var(--button-size);
+    height: var(--button-size);
+    transition: var(--transition-normal);
+    svg {
+        width: var(--button-icon-size);
+        height: var(--button-icon-size);
+    }
+    &:hover {
+        background-color: var(--primary);
+    }
+}
+

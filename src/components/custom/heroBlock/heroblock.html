@@ -1,0 +1,106 @@
+<section class="hero" data-fls-heroblock>
+    <img class="background-line" src="@img/line.svg" alt="Image">
+    <div class="hero__container">
+        <div class="hero__title-block">
+            <h1>[[title]]</h1>
+            <h2 class="italic">[[text]]</h2>
+        </div>
+        <div class="hero__content">
+            <div class="hero__left">
+                <div class="hero__photo">
+                    <img src="@img/people-img/green-boy.png"
+                        alt="Фото" decoding='async' loading='lazy' />
+                </div>
+                <p class="text-p2-20">Некоторые считают, что так
+                    веселиться — против правил. Мы просто не
+                    спрашивали</p>
+            </div>
+
+            <div class="hero__right">
+                <p class="text-p1-24">Волшебный сценарий<br> и
+                    стоимость за 1 минуту</p>
+                <button class="hero__right--img">
+                    <img src="@img/round-button.svg" alt="Image">
+                </button>
+            </div>
+        </div>
+        <div class="hero__content-bottom">
+            <div class="hero__block hero__block--pink">
+                <span
+                    class="bold hero__block--title-main">Поводы</span>
+                <span class="italic hero__block--title-second">для
+                    праздников</span>
+                <div class="hero__block-decoration">
+                    <img src="@img/spinner.svg" alt="Image"
+                        decoding='async' loading='lazy'>
+                </div>
+                <div class="hero__block-position">
+                    <include
+                        src="@components/custom/customButtonmini/custombuttonmini.html"
+                        locals='{
+                        "icon": "custombutton",
+                        "custom": "white"
+                    }'></include>
+                </div>
+            </div>
+
+            <div class="hero__block hero__block--cream">
+                <div class="hero__block-photo">
+                    <img src="@img/people-img/red-strong-guys.png"
+                        alt="Дети" decoding='async' loading='lazy'>
+                </div>
+                <div class="hero__block-circles">
+                    <img src="@img/rounds.svg" alt="Image"
+                        decoding='async' loading='lazy'>
+                </div>
+                <div class="hero__block--cream-text">
+                    <span
+                        class="hero__block--cream-text--main">Тематика</span>
+                    <span
+                        class="hero__block--cream-text--second">праздников</span>
+                </div>
+                <div class="hero__block-position">
+                    <include
+                        src="@components/custom/customButtonmini/custombuttonmini.html"
+                        locals='{
+                        "icon": "custombutton",
+                        "custom": "pink"
+                    }'></include>
+                </div>
+            </div>
+
+            <div class="hero__block hero__block--stacked">
+                <div class="hero__block-top">
+                    <div class="hero__block-icon">
+                        <img src="@img/teardrop.svg" alt="Иконка">
+                    </div>
+                    <span class="hero__block__top-text">Наши кейсы и
+                        отзывы</span>
+                    <div class="hero__block-position">
+                        <include
+                            src="@components/custom/customButtonmini/custombuttonmini.html"
+                            locals='{
+                            "icon": "custombutton",
+                            "custom": "white"
+                        }'></include>
+                    </div>
+                </div>
+                <div class="hero__block-bottom">
+                    <span class="hero__block__bottom-text">Где
+                        проводим
+                    </span>
+                    <include
+                        src="@components/custom/customButtonmini/custombuttonmini.html"
+                        locals='{
+                        "icon": "custombutton",
+                        "custom": "white"
+                    }'></include>
+                    <div class="hero__block-bottom-decoration">
+                        <img src="@img/clover.svg" alt="Image"
+                            decoding='async' loading='lazy'>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

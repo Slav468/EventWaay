@@ -1,0 +1,141 @@
+.examplesevents {
+    &__content{
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-direction: column;
+        &--iphone{
+            position: absolute;
+            @include adaptiveValue("max-width", 349, 250);
+            img{
+                width: 100%;
+                height: auto;
+            }
+        }
+    }
+    &__navigation{
+        display: flex;
+        flex-direction: row;
+				align-items: center;
+				justify-content: space-between;
+        gap: 10px;
+				background-color: var(--surface);
+				border-radius: 30px;
+        min-width: 300px;
+        width: fit-content;
+        @media (max-width:toEm($mobile)){
+          min-width: 250px;
+          padding: 0px;
+      }
+    }
+		.swiper-wrapper{
+			align-items: flex-start !important;
+      @include adaptiveValue("padding-top", 15, 10);
+
+		}
+    .swiper {
+        width: 100%;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+        @include adaptiveValue("gap", 100, 60);
+      .swiper-slide {
+        position: relative;
+        top: 0;
+				user-select: none;
+        background-position: center;
+        background-size: cover;
+        width: auto;
+        height: 100% !important;
+        @include adaptiveValue("width", 314, 225);
+				transition: top .3s ease-in;
+        img{
+            width: 100%;
+            // @include adaptiveValue("width", 265, 230);
+        }
+        &-active {
+            @include adaptiveValue("width", 314, 225);
+            @include adaptiveValue("height", 679, 498);
+						transition: top .3s ease-in;
+            z-index: 10;
+            img{
+                width: 314px;
+            }
+        }
+
+        &-prev, &-next {
+            position: relative;
+            @include adaptiveValue("top", 70, 30);
+						transition: top 0.5s ease-in;
+        }
+    
+    }
+    .swiper-wrapper {
+        align-items: center;
+    }
+  
+      .swiper-slide img {
+        display: block;
+        width: 100%;
+      }
+    }
+
+  .swiper-button-prev,
+  .swiper-button-next {
+    position: static !important;
+    min-width: 40px;
+    width: 40px !important;
+    height: 40px !important;
+    margin-top: 0 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+  }
+
+  .swiper-button-prev:after,
+  .swiper-button-next:after {
+    font-size: x-large !important;
+    color: var(--primary) !important;
+    @media (max-width:toEm($mobile)){
+      font-size: 16px !important;
+    }
+  }
+
+  .swiper-pagination {
+    position: static !important;
+    width: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    gap: 8px !important;
+
+  }
+
+  .swiper-pagination-bullet {
+    width: fit-content !important;
+    width: 10px !important;
+    height: 10px !important;
+    background: var(--background) !important;
+    opacity: 1 !important;
+
+
+  }
+
+  .swiper-pagination-bullet-active {
+    width: 20px !important;
+    border-radius: 3px !important;
+    background: var(--background) !important;
+
+
+  }
+  .custombutton{
+    width: 100%;
+    .custombutton__first{
+      width: 80%;
+    }
+  }
+}
+
+
+

@@ -1,0 +1,91 @@
+.popularholiday {
+    // .popularholiday__content
+
+    &__content {
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        gap: 20px;
+        @media (max-width: toEm($mobile)) {
+            flex-direction: column;
+        }
+    }
+
+    // .popularholiday__content--first
+
+    &__content--first,
+    &__content--second {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    // .popularholiday__content--title
+
+    &__content--title {
+        color: var(--primary);
+        @include adaptiveValue("margin-bottom", 30, 15);
+    }
+
+    // .popularholiday__content--buttons
+
+    &__content--buttons {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+    }
+
+    // .popularholiday__content--button
+
+    &__content--button {
+        padding: 8px 16px;
+        border-radius: 30px;
+        margin-right: 5px;
+        margin-bottom: 5px;
+    }
+
+    // .popularholiday__content--preview
+
+    &__content--preview {
+        position: relative;
+    }
+
+    // .popularholiday__content--second-button
+
+    &__content--second-button {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        width: 50%;
+        @media (max-width: toEm($mobile)) {
+            width: 80%;
+        }
+        .custombutton {
+            width: 100%;
+
+            &__first {
+                width: 80%;
+            }
+
+            &__first,
+            &__second {
+                background-color: var(--background);
+            }
+
+            &:hover {
+                .custombutton__first,
+                .custombutton__second {
+                    background-color: var(--primary);
+                }
+            }
+        }
+    }
+}
+
+.popularholiday__content--second {
+    .popularholiday__content--title {
+        color: var(--secondary);
+    }
+}

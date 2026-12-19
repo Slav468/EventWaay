@@ -1,0 +1,95 @@
+<div class="header__menu menu">
+	<button type="button" data-fls-menu class="menu__icon icon-menu"><span></span></button>
+	<nav class="menu__body">
+		<include src="@components/custom/logo/logo.html" locals='{}'></include>
+		<ul class="menu__list">
+			<each loop='item in [
+                    {"href": "#","ancor": "Праздники для детей", "dropdown": true},
+                    {"href": "#","ancor": "Праздники для взрослых", "dropdown": true},
+                    {"href": "#","ancor": "Сценарии и шоу", "dropdown": true},
+                    {"href": "#","ancor": "Где можно провести праздник", "dropdown": false},
+                    {"href": "#","ancor": "Цены", "dropdown": false},
+                    {"href": "#","ancor": "О нас", "dropdown": true}
+                ]'>
+				<if condition="'[[active]]' === '[[item.ancor]]'">
+					<li class="menu__item [[item.dropdown ? 'menu__item--dropdown' : '']]">
+						<a href="[[item.href]]" class="menu__link menu__link--active">[[item.ancor]]</a>
+						<if condition="[[item.dropdown]]">
+							<div class="menu__arroy">
+								<img src="@img/arroy.svg" alt="arroy">
+							</div>
+							<!-- Добавляем выпадающее меню -->
+							<div class="dropdown-menu">
+								<if condition="'[[item.ancor]]' === 'Праздники для детей'">
+									<a href="#" class="dropdown-menu__link">День рождения</a>
+									<a href="#" class="dropdown-menu__link">Выпускной</a>
+									<a href="#" class="dropdown-menu__link">Новый год</a>
+									<a href="#" class="dropdown-menu__link">Квесты</a>
+								</if>
+								<if condition="'[[item.ancor]]' === 'Праздники для взрослых'">
+									<a href="#" class="dropdown-menu__link">Корпоративы</a>
+									<a href="#" class="dropdown-menu__link">Свадьбы</a>
+									<a href="#" class="dropdown-menu__link">Юбилеи</a>
+									<a href="#" class="dropdown-menu__link">Тимбилдинг</a>
+								</if>
+								<if condition="'[[item.ancor]]' === 'Сценарии и шоу'">
+									<a href="#" class="dropdown-menu__link">Аниматоры</a>
+									<a href="#" class="dropdown-menu__link">Шоу-программы</a>
+									<a href="#" class="dropdown-menu__link">Квест-сценарии</a>
+									<a href="#" class="dropdown-menu__link">Тематические вечеринки</a>
+								</if>
+								<if condition="'[[item.ancor]]' === 'О нас'">
+									<a href="#" class="dropdown-menu__link">Наша команда</a>
+									<a href="#" class="dropdown-menu__link">Отзывы</a>
+									<a href="#" class="dropdown-menu__link">Фотогалерея</a>
+									<a href="#" class="dropdown-menu__link">Контакты</a>
+								</if>
+							</div>
+						</if>
+					</li>
+				</if>
+				<else>
+					<li class="menu__item [[item.dropdown ? 'menu__item--dropdown' : '']]">
+						<a href="[[item.href]]" class="menu__link">[[item.ancor]]</a>
+						<if condition="[[item.dropdown]]">
+							<div class="menu__arroy">
+								<img src="@img/arroy.svg" alt="arroy">
+							</div>
+							<!-- Добавляем выпадающее меню -->
+							<div class="dropdown-menu">
+								<if condition="'[[item.ancor]]' === 'Праздники для детей'">
+									<a href="#" class="dropdown-menu__link">День рождения</a>
+									<a href="#" class="dropdown-menu__link">Выпускной</a>
+									<a href="#" class="dropdown-menu__link">Новый год</a>
+									<a href="#" class="dropdown-menu__link">Квест для школьного класса</a>
+									<a href="#" class="dropdown-menu__link">Все сценарии</a>
+									<a href="#" class="dropdown-menu__link">Места для праздников</a>
+								</if>
+								<if condition="'[[item.ancor]]' === 'Праздники для взрослых'">
+									<a href="#" class="dropdown-menu__link">Корпоративы</a>
+									<a href="#" class="dropdown-menu__link">Свадьбы</a>
+									<a href="#" class="dropdown-menu__link">Юбилеи</a>
+									<a href="#" class="dropdown-menu__link">Тимбилдинг</a>
+								</if>
+								<if condition="'[[item.ancor]]' === 'Сценарии и шоу'">
+									<a href="#" class="dropdown-menu__link">Форт Боярд</a>
+									<a href="#" class="dropdown-menu__link">Я первый</a>
+								</if>
+								<if condition="'[[item.ancor]]' === 'О нас'">
+									<a href="#" class="dropdown-menu__link">О нас</a>
+									<a href="#" class="dropdown-menu__link">Наша команда</a>
+									<a href="#" class="dropdown-menu__link">Отзывы</a>
+									<a href="#" class="dropdown-menu__link">Контакты</a>
+								</if>
+							</div>
+						</if>
+					</li>
+				</else>
+			</each>
+		</ul>
+		<include src="@components/custom/customButton/custombutton.html" locals='{
+            "text": "Узнать стоимость",
+            "icon": "custombutton"
+        }'></include>
+	</nav>
+</div>

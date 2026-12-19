@@ -1,0 +1,131 @@
+.footer {
+
+	// .footer__container
+
+	&__container {
+		display: flex;
+		flex-direction: column;
+		gap: 100px;
+		padding: 0 20px 50px;
+	}
+
+	// .footer__content-first
+
+	&__content-first {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		@include adaptiveValue("gap", 205, 50);
+		@media (max-width:toEm($mobile)){
+			 flex-direction: column-reverse; 
+		}
+	}
+
+	// .footer__content-first-info
+
+	&__content-first-info {
+		color: var(--primary);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 10px;
+		margin-bottom: 50px;
+		img{
+			@include adaptiveValue("width", 250, 100);
+		}
+	}
+
+	// .footer__content-first-map-text
+
+	&__content-first-map-text {
+		@include adaptiveValue("font-size", 35, 25);
+		color: var(--primary);
+		span{
+			color: var(--secondary);
+		}
+	}
+
+	// .footer__content-first-time
+
+	&__content-first-time {
+		margin-bottom: 8px;
+	}
+
+	// .footer__content-first-tel
+
+	&__content-first-tel {
+		@include adaptiveValue("font-size", 35, 25);
+	}
+
+	// .footer__content-first-button
+
+	&__content-first-button {
+		
+	}
+
+	// .footer__content-first-map
+
+	&__content-first-map {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	// .footer__content-first-chart
+
+	&__content-first-chart {
+		width: 100%;
+		aspect-ratio: 1060/400;
+		iframe{
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	// .footer__content-second
+
+	&__content-second {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(265px, 45%), 1fr));
+		gap: 30px;
+	}
+
+	// .footer__content-second--section
+
+	&__content-second--section {
+		display: flex;
+		flex-direction: column;
+		gap: 15px;
+
+	}
+
+	// .footer__content-second--section-lick
+
+	&__content-second--section-lick {
+		font-size: 16px;
+		font-style: oblique;
+		&:first-child{
+			font-size: 16px;
+			font-style: normal;
+			margin-bottom: 15px;
+		}
+	}
+
+	// .footer__content--policy
+
+	&__content--policy {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+	}
+
+	// .footer__content--policy--text
+
+	&__content--policy--text {
+	}
+
+	// .footer__content--policy--link
+
+	&__content--policy--link {
+	}
+}

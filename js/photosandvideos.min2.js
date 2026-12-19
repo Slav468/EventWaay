@@ -1,0 +1,1 @@
+import{S as e,N as i,P as a}from"./faq.min.js";new e(".mySwiper",{modules:[i,a],slidesPerView:1,spaceBetween:30,loop:!1,pagination:{el:".swiper-pagination",clickable:!0},navigation:{nextEl:".swiper-button-next",prevEl:".swiper-button-prev"}});

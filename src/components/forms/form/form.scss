@@ -1,0 +1,56 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    input {
+        background-color: var(--background);
+        border-radius: 20px;
+        padding: 20px;
+        outline: 1px solid var(--disabled);
+        &:active{
+
+        }
+    }
+
+    .input--name {}
+
+    .input--tel {}
+
+    .custombutton {
+        padding-top: 20px;
+        width: 100%;
+        &__first {
+            width:fit-content;
+            flex-grow: 1;
+        }
+
+        &__first,
+        &__second {
+            background-color: var(--background);
+        }
+
+        &:hover {
+            .custombutton__first,
+            .custombutton__second {
+                background-color: var(--primary);
+                fill: var(--background);
+                color: var(--background);
+            }
+        }
+    }
+
+    .policy--text {
+        @include adaptiveValue("font-size", 16, 12);
+        font-style: oblique;
+        padding-top: 10px;
+        a{
+            text-decoration: underline;
+            @media (any-hover: hover){
+                &:hover{
+                    color: var(--primary);
+                }
+            }
+        }
+    }
+
+}
